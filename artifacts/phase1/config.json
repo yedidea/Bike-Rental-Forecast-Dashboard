@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "phase": 1,
+  "frozen": true,
+  "dataset": {
+    "file": "hour.csv",
+    "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f"
+  },
+  "periods": {
+    "training": {
+      "start_inclusive": "2011-01-01",
+      "end_exclusive": "2012-05-01"
+    },
+    "validation": {
+      "start_inclusive": "2012-05-01",
+      "end_exclusive": "2012-08-01"
+    },
+    "test": {
+      "start_inclusive": "2012-08-01",
+      "end_exclusive": "2013-01-01"
+    }
+  },
+  "observed_counts": {
+    "training": 11539,
+    "validation": 2208,
+    "test": 3632
+  },
+  "default_model": "bayesian",
+  "default_tie_priority": [
+    "seasonal_baseline",
+    "ridge",
+    "lasso",
+    "poisson",
+    "bayesian"
+  ],
+  "candidate_tie_rule": "lowest alpha on an exact MAE tie",
+  "selection_metric": "validation MAE on unrounded, zero-clipped linear point forecasts",
+  "candidate_grids": {
+    "ridge": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "lasso": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "poisson": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "bayesian": [
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ]
+  },
+  "selected_settings": {
+    "seasonal_baseline": {
+      "alpha": null,
+      "validation_mae": 123.8847056235566,
+      "fit_seconds": 0.0018866999889723957
+    },
+    "ridge": {
+      "alpha": 0.01,
+      "validation_mae": 50.2283690481513,
+      "fit_seconds": 0.004485400015255436
+    },
+    "lasso": {
+      "alpha": 0.001,
+      "validation_mae": 50.23132022810772,
+      "fit_seconds": 0.04933450001408346
+    },
+    "poisson": {
+      "alpha": 0.001,
+      "validation_mae": 83.98157220550473,
+      "fit_seconds": 0.15786770000704564
+    },
+    "bayesian": {
+      "alpha": 1e-06,
+      "validation_mae": 50.22830768198532,
+      "fit_seconds": 0.002899700019042939,
+      "noise_variance": 2359.9610447020673
+    }
+  },
+  "preprocessor_reference": "models/preprocessor.joblib",
+  "model_references": {
+    "seasonal_baseline": "models/seasonal_baseline.joblib",
+    "ridge": "models/ridge.joblib",
+    "lasso": "models/lasso.joblib",
+    "poisson": "models/poisson.joblib",
+    "bayesian": "models/bayesian.joblib"
+  },
+  "preprocessing": {
+    "feature_names": [
+      "cnt_lag_1h",
+      "cnt_lag_24h",
+      "cnt_lag_168h",
+      "cnt_mean_24h",
+      "temp_lag_1h",
+      "hum_lag_1h",
+      "windspeed_lag_1h",
+      "hour_0",
+      "hour_1",
+      "hour_2",
+      "hour_3",
+      "hour_4",
+      "hour_5",
+      "hour_6",
+      "hour_7",
+      "hour_8",
+      "hour_9",
+      "hour_10",
+      "hour_11",
+      "hour_12",
+      "hour_13",
+      "hour_14",
+      "hour_15",
+      "hour_16",
+      "hour_17",
+      "hour_18",
+      "hour_19",
+      "hour_20",
+      "hour_21",
+      "hour_22",
+      "hour_23",
+      "weekday_0",
+      "weekday_1",
+      "weekday_2",
+      "weekday_3",
+      "weekday_4",
+      "weekday_5",
+      "weekday_6",
+      "month_1",
+      "month_2",
+      "month_3",
+      "month_4",
+      "month_5",
+      "month_6",
+      "month_7",
+      "month_8",
+      "month_9",
+      "month_10",
+      "month_11",
+      "month_12",
+      "holiday",
+      "workingday",
+      "cnt_lag_1h_missing",
+      "cnt_lag_24h_missing",
+      "cnt_lag_168h_missing",
+      "cnt_mean_24h_missing",
+      "temp_lag_1h_missing",
+      "hum_lag_1h_missing",
+      "windspeed_lag_1h_missing"
+    ],
+    "medians": {
+      "cnt_lag_1h": 117.0,
+      "cnt_lag_24h": 117.0,
+      "cnt_lag_168h": 116.0,
+      "cnt_mean_24h": 171.04166666666666,
+      "temp_lag_1h": 0.44,
+      "hum_lag_1h": 0.62,
+      "windspeed_lag_1h": 0.194
+    },
+    "scaler_mean": [
+      155.1225409480891,
+      154.9770344050611,
+      153.34223069590087,
+      165.57892076147556,
+      0.4622081636190311,
+      0.6244839240835428,
+      0.19697332524482192
+    ],
+    "scaler_scale": [
+      146.26172180976187,
+      145.83689558505026,
+      143.98798936289094,
+      52.11471498266421,
+      0.18935418634273063,
+      0.20062468560526325,
+      0.12543550625773187
+    ],
+    "categories": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    ],
+    "categorical_columns": [
+      "hour",
+      "weekday",
+      "month"
+    ],
+    "scaled_columns": [
+      "cnt_lag_1h",
+      "cnt_lag_24h",
+      "cnt_lag_168h",
+      "cnt_mean_24h",
+      "temp_lag_1h",
+      "hum_lag_1h",
+      "windspeed_lag_1h"
+    ],
+    "unknown_categories": "all-zero one-hot block",
+    "constant_columns": "StandardScaler scale=1",
+    "all_missing_training_predictor": "error: no training median exists",
+    "missing_flags": "seven binary flags determined before imputation"
+  },
+  "feature_rules": {
+    "weekday": "Sunday=0",
+    "history": "exact timestamp lookup; no target-hour count or weather",
+    "mean_window": "t-24 through t-1, all 24 observations required",
+    "weather_units": "original normalized UCI units",
+    "excluded_predictors": [
+      "instant",
+      "cnt",
+      "casual",
+      "registered",
+      "target-hour weather"
+    ]
+  },
+  "bayesian_noise_estimation": "training OLS RSS/(n-rank), floor 1e-8; intercept in design",
+  "bayesian_prior": "zero mean Gaussian, precision alpha on every coefficient including intercept",
+  "solver_settings": {
+    "ridge": {
+      "solver": "cholesky"
+    },
+    "lasso": {
+      "max_iter": 50000,
+      "tol": 1e-05,
+      "selection": "cyclic"
+    },
+    "poisson": {
+      "max_iter": 5000,
+      "tol": 1e-08
+    }
+  },
+  "coefficient_nonzero_tolerance": 1e-08,
+  "prediction_tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-08
+  },
+  "timing": {
+    "definition": "perf_counter around each estimator.fit, one numerical thread; excludes preprocessing and selection",
+    "shared_preprocessing_seconds": 0.03810810000868514,
+    "bayesian_noise_estimation_seconds": 0.013441999995848164
+  },
+  "environment": {
+    "python": "3.15.0rc2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "artifact_sha256": {
+    "data_audit.csv": "84061030591b60da080fcd47ab4b9cd6810cce812bb1cd6f36642808476d1d74",
+    "lasso_coefficients.csv": "46a2bd58dcdcc81c009eac9db8a326a6b3e51a36126a5a56f9432c91f655d9b4",
+    "models/bayesian.joblib": "4f326376e7bd85fee7437b0ebe03c33196980ec5de8cfffbe6b8372561524f99",
+    "models/lasso.joblib": "598aa43587c3a4b3db991595ff6e1e71483b46fc3afd153b1d54e935f151dfbb",
+    "models/poisson.joblib": "8234ff21930bb0ba5b4764063c4ee3aad23e07a6f6174a85e07922ac143187a3",
+    "models/preprocessor.joblib": "1c358a8d2d267fe43097845cd98c2be49f7195120305f99c866e4711d5510ca8",
+    "models/ridge.joblib": "dce59879e4d241c5d9b9f8327d4fed066f01155b51c27406b429c0f75ae1ea67",
+    "models/seasonal_baseline.joblib": "d906d02ac06806541d813ff2a77006422334dbe4851f911ad7807f2e8f9a733f",
+    "validation_predictions.csv": "a2c20b17e87c17d9bcbe04324d2a49d2a29ca09a026d1e4621ff55af5f4acc8f",
+    "validation_results.csv": "d8ceb6a3cc8e7caf09f55bc4943c6b961821f84e9372f3191c0876d3abd45422"
+  }
+}
