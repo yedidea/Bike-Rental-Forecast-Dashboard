@@ -1,0 +1,44 @@
+scope,metric,count,detail
+full,source_rows,17379,
+full,source_timestamps_ordered,1,1 means nondecreasing; retained observations are sorted chronologically
+full,duplicate_timestamp_groups,0,"Compared UCI observation fields: season, yr, mnth, holiday, weekday, workingday, weathersit, temp, atemp, hum, windspeed, casual, registered, cnt"
+full,conflicting_timestamp_groups,0,
+full,invalid_target_rows,0,Finding includes rows excluded first for timestamp/duplicate reasons
+full,excluded_invalid_timestamp_rows,0,CSV line numbers: 
+full,excluded_invalid_target_rows,0,CSV line numbers: 
+full,excluded_identical_duplicate_rows,0,CSV line numbers: 
+full,excluded_conflicting_duplicate_rows,0,CSV line numbers: 
+full,excluded_rows,0,Each excluded source row has exactly one reason
+full,missing_or_invalid_temp_rows,0,"Retained row; unavailable/nonfinite/out-of-[0,1] normalized predictor becomes missing"
+full,missing_or_invalid_hum_rows,0,"Retained row; unavailable/nonfinite/out-of-[0,1] normalized predictor becomes missing"
+full,missing_or_invalid_windspeed_rows,0,"Retained row; unavailable/nonfinite/out-of-[0,1] normalized predictor becomes missing"
+full,expected_hours,17544,Inclusive span of parseable source timestamps
+full,observed_hours,17379,
+full,missing_hours,165,Missing targets remain absent; excluded timestamps count as missing
+full,observed_zero_counts,0,
+training,source_rows,11539,
+training,expected_hours,11664,"[2011-01-01, 2012-05-01)"
+training,observed_hours,11539,
+training,missing_hours,125,
+training,excluded_rows,0,
+training,excluded_invalid_target_rows,0,
+training,excluded_identical_duplicate_rows,0,
+training,excluded_conflicting_duplicate_rows,0,
+validation,source_rows,2208,
+validation,expected_hours,2208,"[2012-05-01, 2012-08-01)"
+validation,observed_hours,2208,
+validation,missing_hours,0,
+validation,excluded_rows,0,
+validation,excluded_invalid_target_rows,0,
+validation,excluded_identical_duplicate_rows,0,
+validation,excluded_conflicting_duplicate_rows,0,
+test,source_rows,3632,
+test,expected_hours,3672,"[2012-08-01, 2013-01-01)"
+test,observed_hours,3632,
+test,missing_hours,40,
+test,excluded_rows,0,
+test,excluded_invalid_target_rows,0,
+test,excluded_identical_duplicate_rows,0,
+test,excluded_conflicting_duplicate_rows,0,
+unassigned,invalid_timestamp_rows,0,Invalid timestamps cannot reliably be assigned to a chronological period
+outside_periods,observed_hours,0,Retained in source history; not fitted or scored in the prescribed periods

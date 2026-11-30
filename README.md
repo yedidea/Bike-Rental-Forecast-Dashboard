@@ -1,13 +1,16 @@
 # Bike Rental Forecast Dashboard
 
-Phase 1 implements the forecasting foundation for the Foundations of Data Science
-Option B assignment. Five methods learn from historical Capital Bikeshare counts;
-their settings and the default method are selected on validation data and saved.
-Phase 1 stops before final-test analysis and dashboard development.
+Phases 1 and 2 implement the forecasting foundation and statistical evaluation for
+the Foundations of Data Science Option B assignment. Five methods learn from
+historical Capital Bikeshare counts; their settings and the default method are
+selected on validation data and frozen. Phase 2 replays those models on the final
+test period and saves uncertainty audits, required experiments and error analyses.
+Development stops here for review; the dashboard has not been implemented.
 
 The [lecturer's specification](FoDS_Final_Project_B_Classical.pdf) is authoritative;
 the [implementation plan](IMPLEMENTATION%20PLAN.md) defines the review checkpoints.
 See [Phase 1 decisions, results and requirements](docs/phase1.md),
+[Phase 2 findings, decisions and verification](docs/phase2.md),
 [column definitions](docs/data_dictionary.md) and the [AI development log](ai_log.md).
 
 ## Install and run
@@ -33,8 +36,8 @@ If an older uv catalog offers only Python release candidates, update uv first
 with `uv self update`. Python 3.15.2 is a
 [stable maintenance release](https://www.python.org/downloads/release/python-3152/).
 
-The supplied fitted models and results are in `artifacts/phase1/`. Regenerate them
-in a new directory:
+The supplied fitted models and validation results are in `artifacts/phase1/`.
+Regenerate Phase 1 in a new directory:
 
 ```powershell
 .venv/Scripts/python.exe -m bike_forecast.training --data data/raw/hour.csv --output artifacts/phase1-reproduced
@@ -46,13 +49,29 @@ is required. Full-data training took approximately 5 seconds on the development
 machine, excluding installation/download. Numerical results are deterministic in
 the tested environment; measured fit times vary.
 
+The supplied statistical results are in `artifacts/phase2/`. Assessment loads the
+frozen Phase 1 models, checks that validation forecasts still agree, and evaluates
+the final-test period. It fits only the additional calendar-only Ridge diagnostic;
+it does not refit the five main models or change their selected settings/default.
+Reproduce Phase 2 into a new directory while preserving the supplied results:
+
+```powershell
+.venv/Scripts/python.exe -m bike_forecast.assess --data data/raw/hour.csv --phase1 artifacts/phase1 --output artifacts/phase2-reproduced
+```
+
+The assessment command's default output is `artifacts/phase2`; use
+`--output artifacts/phase2` for a first run when that directory is absent or empty.
+Like training, assessment refuses to overwrite a nonempty directory. Its output
+must be outside the frozen Phase 1 directory. Keep the referenced Phase 1 files
+alongside the Phase 2 results, as described below.
+
 If a restricted Windows runner places braces in its temporary-directory path,
 set `$env:TEMP` and `$env:TMP` to an ordinary writable directory before the editable
 installation. This avoids a setuptools path-substitution error encountered in the
 Codex sandbox; normal installations do not require this workaround.
 
-There is no application startup command in this phase. UI development requires a
-later explicit review and approval.
+There is no application startup command yet. Phase 3 UI planning and development
+require explicit review and approval.
 
 ## Dataset and attribution
 
@@ -84,11 +103,16 @@ src/bike_forecast/
   preprocessing.py  Training-only medians, encoding, scaling and flags
   models.py         Seasonal baseline and specified Bayesian model
   prediction.py     Frozen forecasts and artifact loading
-  evaluation.py     Outcome-based validation MAE
+  uncertainty.py    Poisson/Gaussian central prediction intervals
+  evaluation.py     Point errors, probability scores and interval statistics
   training.py       Candidate fitting, selection and persistence
+  experiments.py    Ridge history comparison, Lasso sparsity and count distributions
+  diagnostics.py    Full-test summaries, grouped coverage and error provenance
+  assess.py         Frozen replay and Phase 2 result generation
 tests/              Numerical, data, leakage and persistence checks
 docs/               Decisions, requirement traceability and field definitions
 artifacts/phase1/    Five fitted models, preprocessing and validation evidence
+artifacts/phase2/    Statistical evaluation and required diagnostic results
 data/raw/           Unmodified downloaded sources (not versioned)
 ```
 
@@ -106,23 +130,62 @@ database or runtime AI call.
 | `validation_predictions.csv` | Selected models' per-hour raw/scored forecasts, actual counts, errors and distribution parameters on Validation only |
 | `lasso_coefficients.csv` | Named coefficients/intercept for every Lasso penalty |
 
+Phase 2 produces these twelve files:
+
+| Path in `artifacts/phase2/` | Meaning |
+|---|---|
+| `config.json` | Frozen settings/default, Phase 1 references, evaluation rules, distribution boundaries and TV |
+| `data_audit.csv` | Observed/expected/missing hours and exclusions by scope/period |
+| `validation_results.csv` | Original 33 candidates plus both Ridge input-set experiments; `experiment` and `input_set` distinguish their roles |
+| `predictions.csv` | Every selected model's Validation/Test forecasts, actuals, errors, calendar inputs, distribution parameters and available 80%/95% intervals |
+| `metrics.csv` | Fixed full-test MAE/RMSE, evaluated-hour count, original fit time, default flag, Poisson probability score and overall interval statistics |
+| `interval_coverage.csv` | Poisson/Bayesian coverage and mean width at each nominal level, overall and by hour/working-day status, with group counts |
+| `residuals_by_hour.csv` | Frozen default model's mean signed test residual and sample count for each hour |
+| `largest_errors.csv` | Ten largest absolute test errors for the frozen default, including predictions and available intervals; ties ordered by timestamp |
+| `largest_error_inputs.csv` | Calendar/history inputs for those errors, source times/ranges, missing flags, replacements and whether each input is used by the model |
+| `history_experiment.csv` | Independently selected calendar-only/full Ridge settings, sample counts, validation MAEs and calendar-minus-full MAE |
+| `lasso_regularization.csv` | Saved Lasso candidates, validation MAE, predictor sparsity, intercept, tolerance and selected penalty |
+| `count_distribution.csv` | Shared training-derived bins, counts and proportions for Training/Validation |
+
+Phase 2's `config.json` references `../phase1/config.json`,
+`../phase1/models/preprocessor.joblib`, the five `../phase1/models/*.joblib` files,
+and `../phase1/lasso_coefficients.csv`. References are relative to that config's
+directory; models and the full named Lasso coefficient path are reused rather than
+duplicated. Preserve those relative locations when moving or sharing artifacts.
+
 Audit columns are `scope, metric, count, detail`; period boundaries in config are
 start-inclusive/end-exclusive. Prediction rows identify `timestamp, period, model`.
 `signed_residual = actual_count - point_forecast`; `absolute_error` is its absolute
-value. Counts and forecasts use rentals/hour; variances use squared rental counts.
-`poisson_mean` is the fixed Poisson parameter. Bayesian columns separate noise,
-coefficient and total predictive variance. Empty fields mean unavailable for that
-method. Intervals and combined validation/test `predictions.csv` and `metrics.csv`
-belong to Phase 2.
+value. Positive signed residuals mean underprediction. Counts, forecasts, MAE/RMSE,
+interval endpoints and widths use rentals per hourly observation; variances use
+squared rental counts. Fit time is in seconds and retains the Phase 1 measurement
+definition in config, including its treatment of Lasso warm starts.
+
+Ridge, Lasso and Bayesian point forecasts are clipped at zero, without rounding,
+for scoring. `raw_mean` preserves their original output. `poisson_mean` is the
+fixed Poisson distribution parameter; its central intervals use integer Poisson
+quantiles. Bayesian intervals use the raw Gaussian mean and total predictive
+variance, retaining negative endpoints. Bayesian columns separately record noise,
+coefficient and total variance. The same 80%/95% endpoints are saved and evaluated
+with inclusive coverage bounds.
+
+Coverage, nominal levels, bin proportions and TV are fractions on a 0–1 scale;
+Poisson negative log probability uses natural logarithms (nats). Empty statistical
+fields mean unavailable for that method, or an empty group with `n=0`, never zero
+error/coverage. An empty `replacement` means no imputation was needed. In
+`count_distribution.csv`, the final empty upper boundary means unbounded; the
+first bin is `[0, upper]` and subsequent bins are `(lower, upper]`. JSON represents
+the unbounded upper boundary as `null`. Lasso nonzero counts exclude the intercept
+and use the saved absolute coefficient tolerance of `1e-8`.
 
 ```python
 from bike_forecast.data import read_and_audit
 from bike_forecast.prediction import load_bundle
 
 observations = read_and_audit("data/raw/hour.csv").observations
-bundle = load_bundle("artifacts/phase1")  # Load only trusted joblib files.
+bundle = load_bundle("artifacts/phase2")  # Loads referenced, trusted Phase 1 joblib files.
 forecast, inputs = bundle.forecast_hour(observations, "2012-08-01 08:00", "bayesian")
-print(forecast)  # Raw mean, clipped point forecast, three variance contributions.
+print(forecast)  # Raw/clipped means, three variance contributions and 80%/95% intervals.
 print(inputs)    # Seven historical values, source times, flags and replacements.
 ```
 

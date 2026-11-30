@@ -3,6 +3,9 @@
 Source: lecturer PDF pp. 3–13 and 22–24, and the implementation plan's Phase 1.
 Branch: `codex/phase-1-forecasting-foundation`. Updated: 2026-11-30 after PR #1 review.
 
+This document records the approved Phase 1 checkpoint. Subsequent evaluation is
+documented in [Phase 2](phase2.md); the Phase 1 artifacts remain unchanged.
+
 ## Scope and measured results
 
 The audit preserves 17,379 observed hours out of 17,544 expected hours, with 165 gaps,
