@@ -224,15 +224,28 @@ package hashes apply only to acquired inputs/dependencies, not generated artifac
 |---|---|
 | Application and tests | `app.py`, `src/`, `tests/`; startup command above |
 | Models, preprocessing and results | `artifacts/phase1/` and `artifacts/phase2/`; keep both directories together |
-| Technical report | [report.pdf](report.pdf); final visual verification is tracked in [Phase 3](docs/phase3.md) |
+| Technical report | [report.pdf](report.pdf); all 15 pages rendered/inspected, with byte-identical regeneration verified |
 | Genuine AI development records | [ai_log.md](ai_log.md) |
-| Approximately three-minute demo | [Recording instructions](docs/demo.md); [demo.webm](docs/demo.webm) — **PENDING recording/playback verification** |
+| Approximately three-minute demo | [Verified recording](docs/demo.webm), **2:57.667**, silent; [recording script and checks](docs/demo.md) |
 | Full requirement checklist | [docs/phase3.md](docs/phase3.md), covering every lecturer PDF page |
 
-The current executed verification record is **212 tests passed in 8.94 seconds**
-and a dependency compatibility check covering **46 packages**. Fresh-checkout
-installation, final real-browser review and recording verification are
-**PENDING** in the Phase 3 checklist; these are not implied by automated tests.
+Verification passed in the working environment (**212 tests in 8.29 seconds**) and
+an isolated checkout of `e52b03b` (**212 tests in 11.49 seconds**, warnings treated
+as errors). After updating that checkout to the final UI code `3f54f11`, all
+**212 tests passed again in 8.68 seconds**. The fresh environment's
+**46 packages are compatible**, and all
+**18,160 Test forecasts** agree with saved outputs, including available intervals
+and variances. Real-browser checks covered the four screens/five inspection tabs,
+Forecast/Reveal/reset, a five-row full-metrics download and a 24-row filtered
+Poisson forecast download. A 390-pixel viewport had no page overflow. The report's
+15 pages were rendered and inspected; regeneration reproduced its bytes.
+The final demonstration plays to completion without video errors; its real
+24-row Bayesian CSV download matches the saved results. Completed checks are
+recorded in the [Phase 3 checklist](docs/phase3.md).
+
+Phase 3 remains on local branch `codex/phase-3-atlas-dashboard` for user review.
+No push or merge has been performed for this phase. The existing repository URL
+is provided for reference; assessor access is not asserted.
 
 The dashboard does not require ReportLab. To reproduce the report separately,
 install the optional pinned **ReportLab 4.4.9** dependency and write a new file:
@@ -244,7 +257,7 @@ uv pip install --python .venv/Scripts/python.exe "reportlab==4.4.9"
 
 The report builder reads saved results and verifies a worked replay with the
 project models; it does not fit models or rewrite their artifacts. Its optional
-`--verification` argument records checks actually executed for that build. Without
-that argument, the report labels final verification as pending. The optional
+`--verification` argument can update the executed-check record for a later build;
+its default now records the completed Phase 3 verification above. The optional
 `--model-python` argument can point to the project interpreter when ReportLab runs
 in a separate environment.

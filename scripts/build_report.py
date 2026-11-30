@@ -413,7 +413,7 @@ def build_report(output, model_python, verification):
         para("Genuine AI-assisted development", "sub"),
         para("The repository's ai_log.md records real design, implementation and checking exchanges. Corrected proposals include custom sklearn fitted-state checks incompatible with plain classes, deprecated pandas calendar access, Lasso cold-start nonconvergence at weak penalties, and cancellation-prone Bayesian variance arithmetic. The repairs were followed by executed tests; generated-artifact checksum gates were removed after review in favor of numerical reload consistency. No runtime conversational model makes forecasts."),
         para("Run and reproduce", "sub"),
-        para("Install the locked requirements and local package in Python 3.15.2; obtain hour.csv with python -m bike_forecast.download. Reproduce model fitting with python -m bike_forecast.training into a new empty directory, and frozen evaluation with python -m bike_forecast.assess. Run python -m pytest -q -W error. Start the application using the exact README command. Regenerate this PDF with python scripts/build_report.py after installing reportlab==4.4.9."),
+        para("Install the locked requirements and local package in Python 3.15.2; obtain hour.csv with python -m bike_forecast.download. Reproduce model fitting with python -m bike_forecast.training into a new empty directory, and frozen evaluation with python -m bike_forecast.assess. Run python -I -m pytest -q -W error. Start with python -m streamlit run app.py. Regenerate this PDF with python scripts/build_report.py after installing reportlab==4.4.9."),
         para("Both training and assessment refuse a nonempty output directory. Phase 2 references the approved Phase 1 objects by relative paths; keep those directories together. The report generator verifies its actual replay against saved results and does not fit or modify models.", "small"),
     ])
 
@@ -424,7 +424,7 @@ def build_report(output, model_python, verification):
             ["Fitted models and selection", "artifacts/phase1/models/; config.json; validation_results.csv; lasso_coefficients.csv. Models/preprocessing are trusted local joblib artifacts."],
             ["Main statistical results", "artifacts/phase2/predictions.csv, metrics.csv, interval_coverage.csv, validation_results.csv and config.json."],
             ["Diagnostic evidence", "history_experiment.csv, lasso_regularization.csv, count_distribution.csv, largest_errors.csv, largest_error_inputs.csv and residuals_by_hour.csv within artifacts/phase2/."],
-            ["Instructions and development record", "README.md; ai_log.md; docs/phase1.md; docs/phase2.md; tests/. Final repository commit/tag and recording link are supplied through README/submission."],
+            ["Instructions and development record", "README.md; ai_log.md; docs/phase1.md; docs/phase2.md; tests/. The three-minute demonstration, recording link and verification record are documented separately in docs/demo.md."],
         ], [160, WIDTH - 160]),
         para("Dataset attribution", "sub"),
         para('Fanaee-T, H. (2013). <i>Bike Sharing</i>. UCI Machine Learning Repository. DOI: <link href="https://doi.org/10.24432/C5W894" color="#51469C">10.24432/C5W894</link>. Licensed CC BY 4.0. The original hourly CSV is used, with source attribution and acquisition instructions retained.'),
@@ -448,7 +448,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "report.pdf")
     parser.add_argument("--model-python", type=Path, default=Path(sys.executable))
-    parser.add_argument("--verification", default="Pending final Phase 3 execution record; no completed UI-test count or recording is claimed in this draft.")
+    parser.add_argument("--verification", default=(
+        "Fresh e52b03b checkout: hash-locked 46-package install; 212 tests passed in 11.49s "
+        "with warnings as errors. AppTest covered four screens/five diagnostic tabs; all "
+        "18,160 Test forecasts matched saved outputs, including intervals/variances. Browser "
+        "checks verified separate 664.378 forecast/681 reveal, state resets, unavailable "
+        "intervals, exact 24-row forecast and five-row metrics exports. At 390px, no page "
+        "overflow. Frozen artifacts matched approved ed5813a; report regeneration matched "
+        "bytes. Three-minute demo documented separately in docs/demo.md."
+    ))
     args = parser.parse_args()
     build_report(args.output, args.model_python, args.verification)
 

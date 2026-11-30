@@ -527,3 +527,71 @@ actual model-backed Bayesian calculation. All 15 draft pages were rendered and
 visually inspected; a caption/page-break overflow was corrected. Final browser,
 fresh-checkout, recording and report verification outcomes are recorded in the
 following completion entry after execution.
+
+## 18. Phase 3 verification — isolated installation and saved evidence
+
+**Prompt (user excerpt):** “Preserve the existing trained models,
+configurations, results, and time-leakage protections. The UI must never retrain
+models.”
+
+**Response excerpt:** “The fresh installation also works in Chrome: it forecasts
+664.378, keeps the outcome hidden, and reveals 681 only after the separate action.”
+
+Cloned the local Phase 3 branch at `e52b03b` into an isolated ignored directory,
+created a new Python 3.15.2 environment, installed hash-locked dependencies, and
+independently downloaded the original source. Isolated imports were checked to
+come from the clone. All **212 tests passed in 11.49 seconds** with warnings as
+errors; **46 packages** passed compatibility checks. All **18,160 Test forecasts**
+from loaded models matched saved predictions, variances and available intervals.
+The fresh app also passed an actual Chrome Forecast/Reveal check. Working-tree
+and clone artifacts were compared with approved Phase 2 commit `ed5813a`; neither
+Phase 1 nor Phase 2 outputs changed.
+
+Browser inspection covered four screens and five diagnostic tabs, both selection
+resets, unavailable intervals, exact five-row metrics and 24-row Bayesian/Poisson
+exports, and a 390-pixel viewport without horizontal overflow. The final caption
+rule needed `!important` to override Streamlit; computed opacity is now 1.
+All 15 final report pages were rendered and visually inspected; a second build
+reproduced the same PDF bytes. Added binary Git attributes for PDF and WebM so
+Windows line-ending conversion cannot damage these deliverables.
+
+**References:** `docs/phase3.md`, `README.md`, `report.pdf`,
+`scripts/build_report.py`, `.gitattributes`. The final code remains local on
+`codex/phase-3-atlas-dashboard`; no push or merge has been performed.
+
+## 19. Phase 3 final visual correction and demonstration
+
+**Prompt (user excerpt):** “Complete the remaining Phase 3 deliverables, including
+report.pdf, documentation, automated UI/integration tests, and the approximately
+3-minute demo recording where feasible.”
+
+**Response excerpt:** “Frame inspection caught one visual defect: several plot
+axis labels were clipped. I’m fixing the shared chart spacing, then checking
+desktop and mobile views and refreshing the recording so it shows the corrected
+UI.”
+
+The recording rehearsal exposed automation issues rather than prediction
+failures: filling date segments alone did not commit the date until the calendar
+selection, a visibility assertion ran before the streamed caption appeared, and
+an error count existed in both the accessible grid and its summary card. Replaced
+those actions with the actual calendar selection, awaited the visible outcome
+state and scoped summary-card assertions. A complete working-app recording was
+then inspected; its frames exposed clipped Plotly axis labels. Fixed spacing
+once in the shared chart helper with automatic margins and title separation,
+and visually checked the corrected chart. Restarted the verification server
+after its file watcher missed the change during the large isolated-install run.
+
+The complete strict suite passed **212 tests in 8.29 seconds** after that fix.
+The clean isolated checkout was updated to final UI code `3f54f11`; its strict
+suite passed **212 tests in 8.68 seconds** with imports from the clone and all
+frozen artifacts unchanged. The demonstration was re-recorded from the start
+against the corrected application. Its final playback and export evidence are
+recorded in `docs/demo.md`; earlier attempts are excluded from the deliverables.
+
+The final continuous silent capture is **177.667 seconds**, 1440 × 1000 at 15 fps.
+Chrome played it to the end without an error, and extracted frames were inspected
+at normal resolution. The captured download's 24 Bayesian rows matched every
+saved column exactly. All local deliverables are complete for user review.
+
+**References:** `ui/common.py`, `ui/atlas.css`, `tests/`, `docs/demo.md`,
+`docs/phase3.md`. No models were retrained and no Test-based setting changed.
