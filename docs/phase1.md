@@ -95,6 +95,14 @@ Final full-data and fresh-clone verification is
 recorded in `ai_log.md`. The PDF's 2012-08-01 08:00 history is reproduced: count lags
 487/760/788; previous mean 300.4166667; weather 0.64/0.83/0.1343; Wednesday=3.
 
+A fresh LF Git clone of implementation commit `69b8a84` passed all 92 tests in a
+new environment. All 11,040 committed validation predictions and three single-hour
+forecasts per model match loaded outputs. Independent training in the clone
+reproduced all 33 candidate scores, selections, coefficient data, audits and
+predictions; measured fit times are intentionally excluded from equality checks.
+The clone imported its own installed package with Python isolation enabled and
+downloaded its source independently. Its working tree remained clean.
+
 The verified runtime is **CPython 3.15.2 on Windows x64**. Updating the outdated uv
 catalog exposed the stable release; the earlier release-candidate limitation is
 resolved. Other operating systems remain unverified. Source-download checks and
