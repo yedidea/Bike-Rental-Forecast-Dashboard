@@ -445,3 +445,85 @@ review found no material errors or missing Phase 2 requirements; it confirmed th
 saved results, three cases and qualified limitations. Other operating systems and
 the future UI have not been tested. Work stops for Phase 2 review; no Phase 3
 implementation or merge.
+
+## 15. Phase 3 design — approved Atlas reference and frozen interfaces
+
+**Date:** 2026-11-30. **Prompt (user excerpts):** “I've selected Design C (Atlas)
+as the approved UI design” and “Work on a new Phase 3 branch based on the latest
+approved Phase 2 code.”
+
+**Response excerpt:** “I’m carrying Atlas’s warm palette, serif headings,
+horizontal navigation and card layout into Streamlit. The prototype’s sample-only
+controls will be replaced with the complete saved data and real model predictions.”
+
+Read the original PDF requirements, Implementation Plan and `docs/UI desine.html`.
+The GitHub connector confirmed PR #2 merged at `ed5813a`, including Phase 2 commit
+`f6b7d96`. Fetched origin and created `codex/phase-3-atlas-dashboard` from that merge.
+Preserved the supplied HTML as a reference. Native Streamlit controls, Plotly
+figures and local Atlas CSS provide real interactions without a separate HTML
+application or runtime model fitting. Pinned compatible Streamlit 1.67.0 and
+Plotly 7.2.0 and regenerated the hash-locked environment. ReportLab 4.4.9 is an
+optional report-generation dependency rather than an app requirement.
+
+**References:** `app.py`, `ui/common.py`, `ui/atlas.css`, `.streamlit/config.toml`,
+`pyproject.toml`, `requirements.txt`. Installation succeeds on Python 3.15.2;
+`uv pip check` confirms all 46 installed packages are compatible.
+
+## 16. Phase 3 implementation — four screens and controlled reveal
+
+**Prompt (user excerpt):** “Make every control fully functional using the actual
+Phase 1 and Phase 2 models, data, and saved results. No mock data or placeholder
+functionality.”
+
+**Response excerpt:** “The overview and comparison screens now use the full
+dataset and saved results, including real gaps, date filters and CSV exports.”
+
+Implemented four render modules sharing cached fitted objects, parsed result
+tables, Atlas styling and forecast-detail displays. The forecast function returns
+only model output and input provenance. The separate Reveal action reads the
+selected target count. Selection callbacks and a result/selection guard clear
+stale forecast and reveal state. Compare exports precisely the filtered saved
+Test rows; full metrics remain fixed. Behaviour exposes every coefficient,
+candidate, coverage group and error case required by the PDF.
+
+Tests exercise actual app controls through Streamlit AppTest, compare all five
+methods against saved predictions, mutate target/future observations, inspect
+missing inputs, and fail if any model/preprocessor fit is attempted. Dedicated
+checks cover inclusive date filters, gaps versus zero, empty groups, fixed
+summaries, all diagnostic selectors and unavailable intervals.
+
+**References:** `ui/overview.py`, `ui/forecast.py`, `ui/compare.py`,
+`ui/behaviour.py`, `tests/test_ui.py`, `tests/test_overview_compare.py`,
+`tests/test_ui_behaviour.py`. Initial complete Phase 3 suite: **212 passed in
+8.94 seconds** with warnings treated as errors.
+
+## 17. Phase 3 checking — real browser and report inspection
+
+**Prompt (user excerpt):** “Verify the entire application against the lecturer's
+PDF, including a real browser walkthrough and fresh-install checks.”
+
+**Response excerpt:** “The browser replay produced the saved Bayesian forecast
+of 664.378 for 2012-08-01 08:00, then revealed the actual 681 only after the separate
+button. Switching models cleared both results correctly.”
+
+Actual corrections during inspection: the first Forecast draft unpacked a period
+as a tuple; inspection of the saved configuration showed named boundary fields,
+and the implementation was corrected before its workflow tests. Browser visual
+inspection showed that current Streamlit markup no longer used an older panel
+wrapper selector. Replaced that selector with observed structure, hid decorative
+radio circles while preserving keyboard inputs, and restored Atlas card spacing.
+Computed styles also revealed Streamlit's 0.6 caption opacity; setting opacity
+to 1 preserved the approved readable color. Native widget behavior was retained.
+
+Chrome's sandboxed launch failed and sandboxed HTTP servers were unreachable.
+Approved local browser/server execution outside the sandbox allowed the actual
+walkthrough. Clicking a radio's intentionally hidden input timed out; clicking
+its visible label performed the navigation. No application workaround was added.
+One comparison dropdown was reset by a development reload while CSS changed; the
+browser check was restarted against the settled page.
+
+The four-part report was built from saved evidence with vector figures and an
+actual model-backed Bayesian calculation. All 15 draft pages were rendered and
+visually inspected; a caption/page-break overflow was corrected. Final browser,
+fresh-checkout, recording and report verification outcomes are recorded in the
+following completion entry after execution.

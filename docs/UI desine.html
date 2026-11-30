@@ -1,0 +1,366 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rental Lab — Atlas / Editorial exploration | UI design preview</title><style>
+:root{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:inherit;text-decoration:none} .shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--sidebar);color:var(--sidebar-text);padding:30px 18px 18px;display:flex;flex-direction:column;border-right:1px solid var(--border);position:sticky;top:0;height:100vh;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 10px 28px}.brand-mark{width:37px;height:37px;background:var(--accent);border-radius:12px;display:grid;place-items:center;color:var(--accent-text);font-size:21px;font-weight:800}.brand-copy strong{display:block;font-size:17px;letter-spacing:-.7px}.brand-copy small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}.nav-caption{color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:12px 14px}.nav{display:flex;flex-direction:column;gap:5px}.nav-btn{display:flex;align-items:center;gap:12px;border:0;border-radius:11px;padding:12px 12px;background:transparent;color:var(--sidebar-text);text-align:left;font-size:13px;font-weight:600;transition:background .18s,color .18s}.nav-btn:hover{background:var(--hover)}.nav-btn.active{background:var(--nav-active);color:var(--nav-text)}.nav-btn .ni{width:24px;height:24px;display:grid;place-items:center;font-size:18px;opacity:.85}.nav-btn span.num{margin-left:auto;opacity:.52;font-size:11px}.nav-bottom{margin-top:auto;padding:15px 12px;border-top:1px solid var(--border)}.nav-bottom .tiny{font-size:11px;line-height:1.7;color:var(--muted)}
+.work-area{min-width:0}.topbar{padding:17px 39px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--topbar)}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.status-dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;margin-right:5px}.top-pill,.soft-pill{display:inline-block;border-radius:999px;padding:7px 10px;color:var(--muted);background:var(--soft);border:1px solid var(--border);font-size:11px;font-weight:650}.top-pill{white-space:nowrap}.page-area{max-width:1490px;margin:0 auto;padding:32px 39px 76px}.view{display:none;animation:fadein .2s ease}.view.active{display:block}@keyframes fadein{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:0 0 26px}.kicker{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:2px;font-weight:800;margin-bottom:8px}.hero h1{margin:0;font-size:32px;line-height:1.14;letter-spacing:-1.15px;font-weight:760}.hero p{margin:9px 0 0;color:var(--muted);line-height:1.55;max-width:670px;font-size:13px}.hero-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{border-radius:10px;padding:10px 14px;border:1px solid var(--border);background:var(--card);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:12px;min-height:38px;white-space:nowrap}.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}.btn.ghost{background:transparent}.btn:hover:not(:disabled){filter:brightness(.98);transform:translateY(-1px)}.btn:focus-visible,.nav-btn:focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.kpi{padding:19px 20px;border:1px solid var(--border);background:var(--card);border-radius:var(--radius);min-width:0;box-shadow:var(--shadow)}.kpi .overline{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.2px}.kpi .number{margin-top:9px;font-size:28px;letter-spacing:-1.1px;line-height:1.15;font-weight:800}.kpi .sub{margin-top:9px;color:var(--muted);font-size:11px;line-height:1.45}.kpi.emphasis{background:var(--accent-soft)}
+.panel{border:1px solid var(--border);background:var(--card);border-radius:var(--radius);padding:22px;margin-bottom:16px;min-width:0;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.panel h2{font-size:16px;margin:0;letter-spacing:-.3px}.panel h3{font-size:13px;margin:0;font-weight:750}.panel p{font-size:12px;line-height:1.55;color:var(--muted)}.panel-head p{margin:5px 0 0}.two-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:16px;align-items:start}.half-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.inputrow{display:flex;gap:13px;align-items:flex-end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:7px;min-width:150px;flex:1}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:11px 12px;min-height:39px;outline:none}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.data-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.data-table th{text-align:left;color:var(--muted);font-weight:700;font-size:10px;letter-spacing:.2px;padding:11px 11px;border-bottom:1px solid var(--border);background:var(--table-head)}.data-table td{padding:11px 11px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}.data-table tr:last-child td{border-bottom:0}.data-table tbody tr:hover{background:var(--hover)}.data-table tr.clickable{cursor:pointer}.data-table tr.focused{background:var(--accent-soft)}.data-table .right{text-align:right}.table-wrap{overflow-x:auto;max-width:100%}.highlight-row td{background:var(--accent-soft)}.mono{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}.muted{color:var(--muted)}.small{font-size:11px}.tiny{font-size:10px}.good{color:var(--green)}.bad{color:var(--red)}.accent{color:var(--accent)}.strong{font-weight:800}.tag{display:inline-block;padding:4px 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:800}.tag.neutral{background:var(--soft);color:var(--muted)}.notice{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:13px 14px;color:var(--muted);font-size:11px;line-height:1.7;margin-top:14px}.notice strong{color:var(--text)}.chart{min-height:205px;width:100%;display:grid;place-items:center;overflow:hidden}.chart svg{width:100%;height:auto;max-height:268px;display:block}.chart svg text{fill:var(--muted);font-family:Inter,Segoe UI,sans-serif;font-size:10px}.chart .axis{stroke:var(--border-strong);stroke-width:1}.chart .gridline{stroke:var(--gridline);stroke-dasharray:3 5;stroke-width:1}.chart .path-one{stroke:var(--accent);stroke-width:2.7;fill:none}.chart .path-two{stroke:var(--accent2);stroke-width:2.7;fill:none}.chart .point-one{fill:var(--accent)}.chart .point-two{fill:var(--accent2)}.chart .bar-one{fill:var(--accent)}.chart .bar-two{fill:var(--accent2)}.legend{display:flex;gap:19px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin:0 0 20px}.tab{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;padding:10px 13px;font-size:12px;font-weight:750}.tab.active{background:var(--nav-active);color:var(--nav-text);border-color:var(--border)}.tab-panel{display:none}.tab-panel.active{display:block}.big-result{font-size:44px;line-height:1;letter-spacing:-1.8px;font-weight:850;margin:12px 0}.big-result small{font-size:13px;letter-spacing:0;color:var(--muted);font-weight:500}.score-pair{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}.score-pair:last-child{border-bottom:0}.result-zone{min-height:194px}.empty-state{padding:44px 15px;text-align:center;color:var(--muted)}.empty-state .symbol{font-size:28px;color:var(--accent);margin-bottom:8px}.interval-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.interval-card{padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--soft)}.interval-card .val{font-size:15px;font-weight:800;margin-top:6px}.interval-card .label{color:var(--muted);font-size:10px;font-weight:700}.detail-label{font-size:11px;color:var(--muted);margin:4px 0}.grid-stacked{display:flex;gap:12px;align-items:start}.grid-stacked > *{min-width:0;flex:1}.sep{border:0;border-top:1px solid var(--border);margin:20px 0}.right-stack{display:grid;gap:16px}.hide{display:none!important}.callout-accent{border-left:3px solid var(--accent);padding-left:14px}.line-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}.summary-accent{font-size:26px;letter-spacing:-1px;font-weight:850;color:var(--accent)}.placeholder{display:flex;justify-content:center;align-items:center;min-height:160px;color:var(--muted);border:1px dashed var(--border-strong);border-radius:12px;font-size:12px;text-align:center;padding:22px}.graph-note{margin-top:4px;font-size:10px;color:var(--muted)}
+#toast{position:fixed;bottom:22px;right:24px;z-index:40;box-shadow:0 16px 50px #0002;background:var(--text);color:var(--card);padding:12px 18px;border-radius:9px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none;font-size:12px}#toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){.shell{grid-template-columns:210px 1fr}.sidebar{padding:22px 12px}.page-area{padding:23px}.topbar{padding:16px 23px}.two-col{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.half-col{grid-template-columns:1fr}}@media(max-width:700px){.shell{display:block}.sidebar{height:auto;position:sticky;top:0;padding:10px 12px;z-index:10}.brand{padding:4px}.nav{flex-direction:row;gap:2px;overflow-x:auto}.nav-btn{min-width:38px;padding:10px 8px;font-size:11px}.nav-btn span.num{display:none}.nav-caption,.nav-bottom{display:none}.topbar{padding:11px 16px}.topright .soft-pill{display:none}.page-area{padding:20px 14px}.hero{align-items:start;flex-direction:column}.hero h1{font-size:27px}.kpis{gap:9px}.kpi{padding:14px}.kpi .number{font-size:23px}.panel{padding:15px}.three-col{grid-template-columns:1fr}.big-result{font-size:36px}}
+
+
+ :root{--bg:#f7f1e9;--card:#fffdfa;--sidebar:#f4ede3;--sidebar-text:#2b294a;--text:#322c37;--muted:#61535d;--border:#e5d8cd;--border-strong:#ae9e94;--accent:#a63d25;--accent-text:#fff;--accent2:#51469c;--accent-soft:#fff0e6;--nav-active:#352f59;--nav-text:#fff;--green:#286b55;--red:#a63f3b;--hover:#efe6dc;--soft:#faf5ef;--table-head:#fbf5ee;--input-bg:#fffdf9;--gridline:#e5dcd5;--topbar:#fbf7f1;--radius:6px;--shadow:0 4px 18px rgba(60,43,40,.035)}
+ .shell{display:block}.sidebar{position:sticky;top:0;height:auto;min-height:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:11px 40px;border-bottom:1px solid var(--border);border-right:0}.brand{padding:0}.brand-mark{border-radius:50%}.brand-copy strong{font-family:Georgia,serif;font-size:21px;letter-spacing:-1px}.nav{flex-direction:row;gap:8px}.nav-caption,.nav-bottom{display:none}.nav-btn{gap:8px;padding:9px 11px;font-size:12px}.nav-btn .ni{font-size:16px;width:17px}.nav-btn span.num{display:none}.topbar{padding:13px 42px}.page-area{max-width:1515px;padding:32px 46px 76px}.hero h1{font-family:Georgia,serif;font-size:40px;font-weight:700;letter-spacing:-1.4px}.panel h2{font-family:Georgia,serif;font-weight:700;font-size:19px}.kpi .number{font-family:Georgia,serif;font-weight:700;font-size:32px}.kpi.emphasis{border-left:4px solid var(--accent)}.btn{border-radius:4px}.field input,.field select{border-radius:4px}.panel-head{align-items:center}.tag{border-radius:3px}.top-pill{border-radius:4px}
+ @media(max-width:1000px){.sidebar{padding:12px 20px;flex-wrap:wrap;gap:13px}.nav{overflow-x:auto}.page-area{padding:24px}}@media(max-width:700px){.sidebar{padding:10px 12px}.nav{width:100%;justify-content:space-between}.nav-btn{font-size:10px}.nav-btn .ni{display:none}.hero h1{font-size:31px}.page-area{padding:20px 13px}}
+ 
+
+/* Readability revision, 2026-11-30: consistent type scale, contrast and card rhythm.
+   WCAG AA text target >=4.5:1; type spacing also permits user overrides. */
+:root {font-size:16px;}
+html {font-size:16px;text-size-adjust:100%;-webkit-text-size-adjust:100%;}
+body {line-height:1.55;}
+button,input,select {line-height:1.45;}
+button:focus-visible,select:focus-visible,input:focus-visible,
+.tab:focus-visible,.nav-btn:focus-visible,a:focus-visible,[tabindex]:focus-visible {
+  outline:3px solid var(--accent);outline-offset:3px;
+}
+.shell {grid-template-columns:250px minmax(0,1fr);}
+.sidebar {padding:28px 18px 20px;}
+.brand {gap:12px;padding-bottom:30px;}
+.brand-copy strong {font-size:19px;letter-spacing:-.4px;}
+.brand-copy small {font-size:11.5px;letter-spacing:.65px;line-height:1.45;}
+.nav-caption {font-size:11.5px;letter-spacing:1.05px;line-height:1.45;padding:13px 14px;}
+.nav {gap:8px;}
+.nav-btn {font-size:14px;line-height:1.4;gap:10px;padding:12px;min-height:44px;}
+.nav-btn span.num {font-size:12px;opacity:.75;}
+.nav-bottom .tiny {font-size:12.5px;line-height:1.6;}
+.topbar {padding:18px 35px;gap:16px;}
+.crumb {font-size:13px;line-height:1.5;}
+.top-pill,.soft-pill {font-size:12.5px;line-height:1.45;padding:7px 11px;}
+.page-area {padding:36px 35px 84px;}
+.hero {gap:24px;margin-bottom:30px;align-items:flex-end;}
+.kicker {font-size:12px;letter-spacing:1.25px;margin-bottom:10px;}
+.hero h1 {font-size:clamp(30px,2.75vw,38px);line-height:1.18;letter-spacing:-.8px;overflow-wrap:break-word;}
+.hero p {font-size:15px;line-height:1.65;max-width:68ch;margin-top:12px;}
+.hero-right {gap:10px;}
+.btn {font-size:13.5px;line-height:1.3;min-height:42px;padding:11px 15px;}
+.kpis {gap:20px;margin-bottom:24px;}
+.kpi {padding:22px 23px;min-width:0;}
+.kpi .overline {font-size:12.5px;line-height:1.45;letter-spacing:.04px;overflow-wrap:break-word;}
+.kpi .number {font-size:clamp(25px,2.15vw,32px);letter-spacing:-.6px;line-height:1.2;margin-top:11px;overflow-wrap:anywhere;}
+.kpi .sub {font-size:12.5px;line-height:1.55;margin-top:10px;}
+.panel {padding:25px;margin-bottom:24px;min-width:0;}
+.panel-head {gap:20px;margin-bottom:22px;}
+.panel h2 {font-size:19px;line-height:1.3;letter-spacing:-.25px;overflow-wrap:break-word;}
+.panel h3 {font-size:15px;line-height:1.4;}
+.panel p {font-size:14px;line-height:1.6;}
+.panel-head p {margin-top:7px;}
+.two-col,.half-col,.three-col {gap:22px;margin-bottom:24px;}
+.two-col>.panel,.half-col>.panel,.three-col>.panel {margin-bottom:0;}
+.right-stack {gap:22px;}
+.right-stack>.panel {margin-bottom:0;}
+.inputrow {gap:16px;align-items:flex-end;}
+.field {gap:8px;min-width:175px;}
+.field label {font-size:13px;line-height:1.4;}
+.field input,.field select {font-size:14px;min-height:44px;padding:10px 12px;}
+.data-table {font-size:13.5px;line-height:1.5;}
+.data-table th {font-size:12px;line-height:1.4;padding:12px 13px;letter-spacing:.05px;}
+.data-table td {padding:13px 13px;line-height:1.5;}
+.small {font-size:13px;}
+.tiny {font-size:12px;}
+.tag {font-size:12px;line-height:1.4;padding:5px 9px;}
+.notice {font-size:13px;line-height:1.65;padding:16px 18px;margin-top:18px;overflow-wrap:break-word;}
+.chart svg text {font-size:11px;}
+.chart {min-height:225px;}
+.legend {font-size:12.5px;gap:18px;}
+.tabs {gap:9px;padding-bottom:14px;margin-bottom:24px;}
+.tab {font-size:13.5px;line-height:1.4;padding:11px 14px;}
+.big-result {font-size:clamp(36px,3.3vw,48px);line-height:1.12;letter-spacing:-1.15px;}
+.big-result small {font-size:14px;}
+.score-pair {font-size:14px;padding:15px 0;flex-wrap:wrap;align-items:baseline;line-height:1.5;}
+.score-pair strong {overflow-wrap:anywhere;}
+.result-zone {min-height:205px;}
+.empty-state {padding:44px 18px;font-size:14px;line-height:1.55;}
+.interval-cards {gap:16px;margin:20px 0;}
+.interval-card {padding:18px;min-width:0;}
+.interval-card .label {font-size:12px;line-height:1.5;}
+.interval-card .val {font-size:16px;line-height:1.45;overflow-wrap:anywhere;}
+.detail-label {font-size:13px;line-height:1.5;}
+.grid-stacked {gap:18px;}
+.sep {margin:24px 0;}
+.line-meta {font-size:12.5px;line-height:1.55;gap:14px;}
+.summary-accent {font-size:28px;letter-spacing:-.65px;}
+.placeholder {font-size:14px;line-height:1.65;min-height:175px;padding:25px;}
+.graph-note {font-size:12.5px;line-height:1.55;margin-top:8px;}
+#toast {font-size:13px;line-height:1.5;}
+@media(max-width:1250px){
+ .shell{grid-template-columns:225px minmax(0,1fr);}
+ .page-area{padding:30px 26px 70px;}
+ .two-col{grid-template-columns:minmax(0,1.3fr) minmax(275px,1fr);}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .three-col{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:1050px){
+ .two-col,.half-col,.three-col{grid-template-columns:1fr;}
+ .topbar{padding:16px 24px;}
+ .page-area{padding:27px 24px 64px;}
+}
+@media(max-width:700px){
+ .shell{display:block;}
+ .sidebar{height:auto;position:sticky;top:0;padding:10px 12px;}
+ .nav{flex-direction:row;gap:6px;overflow-x:auto;}
+ .nav-btn{font-size:12.5px;min-height:40px;padding:10px;white-space:nowrap;}
+ .topbar{padding:12px 16px;}
+ .page-area{padding:22px 16px 54px;}
+ .hero{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:24px;}
+ .hero h1{font-size:30px;}
+ .hero p{font-size:14px;}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:18px;}
+ .kpi{padding:17px;}
+ .kpi .number{font-size:26px;}
+ .panel{padding:19px;margin-bottom:18px;}
+ .two-col,.half-col,.three-col{gap:18px;margin-bottom:18px;}
+ .right-stack{gap:18px;}
+ .panel-head{gap:13px;flex-wrap:wrap;}
+ .tabs{gap:6px;}
+ .tab{padding:10px 12px;font-size:13px;}
+ .interval-cards{gap:12px;}
+ .interval-card{padding:14px;}
+ .table-wrap{overflow-x:auto;}
+ .chart{display:block;overflow-x:auto;overscroll-behavior-inline:contain;}
+ .chart svg{min-width:480px;max-height:none;}
+}
+@media(max-width:450px){
+ .kpis{grid-template-columns:1fr;}
+ .interval-cards{grid-template-columns:1fr;}
+ .field{min-width:100%;}
+ .btn{white-space:normal;text-align:center;}
+ .hero-right{width:100%;}
+ .chart svg{min-width:440px;}
+}
+
+/* Atlas keeps a distinctive editorial hierarchy with readable navigation. */
+.hero h1{font-family:Georgia,serif;font-size:clamp(34px,3.3vw,43px);} .panel h2{font-size:21px;} .kpi .number{font-family:Georgia,serif;font-size:clamp(27px,2.25vw,34px);} .shell{display:block;} .sidebar{display:flex;flex-direction:row;align-items:center;justify-content:space-between;height:auto;padding:13px 40px;} .nav{flex-direction:row;gap:9px;} .nav-btn{font-size:13.5px;} .topbar{padding:15px 42px;} .page-area{max-width:1515px;padding:36px 46px 84px;}
+@media(max-width:1000px){.sidebar{padding:14px 20px;flex-wrap:wrap;gap:14px}.page-area{padding:28px 24px 65px;}}
+@media(max-width:700px){.sidebar{padding:12px;gap:10px}.nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.nav-btn{font-size:12.5px;padding:10px 12px}.nav-btn .ni{display:none}.page-area{padding:22px 16px 54px}.hero h1{font-size:32px}}
+
+/* Keep wide data visualizations scrollable inside their cards on narrow screens. */
+.two-col > *, .half-col > *, .three-col > * {min-width:0;max-width:100%;}
+#count-distribution-panel .two-col > div {min-width:0;max-width:100%;}
+.chart {max-width:100%;}
+.table-wrap {min-width:0;}
+@media(max-width:700px){
+ #count-distribution-panel .two-col > div {overflow:hidden;}
+ #count-distribution-panel .chart {width:100%;max-width:100%;overflow-x:auto;}
+ #count-distribution-panel .table-wrap {max-width:100%;overflow-x:auto;}
+ .nav-btn {flex:0 0 auto;}
+}
+</style></head><body data-design="c">
+<div class="shell">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">◈</div><div class="brand-copy"><strong>rental<span class="accent">.lab</span></strong><small>Hourly forecast / 2012</small></div></div>
+  <div class="nav-caption">Workspace / four screens</div>
+  <nav class="nav" aria-label="Four required dashboard screens">
+   <button class="nav-btn active" data-view="overview"><span class="ni">▦</span>Data overview<span class="num">01</span></button>
+   <button class="nav-btn" data-view="forecast"><span class="ni">◎</span>Forecast one hour<span class="num">02</span></button>
+   <button class="nav-btn" data-view="compare"><span class="ni">≋</span>Compare models<span class="num">03</span></button>
+   <button class="nav-btn" data-view="inspect"><span class="ni">✧</span>Inspect behaviour<span class="num">04</span></button>
+  </nav>
+  <div class="nav-bottom"><div class="tiny">FOUNDATIONS OF DATA SCIENCE<br>Option B · Four required screens<br>Design preview · No model retraining</div></div>
+ </aside>
+ <div class="work-area">
+  <div class="topbar"><span class="crumb">Bike Sharing / <span id="crumb">Data overview</span> / 2011–2012</span><div class="topright"><span class="top-pill"><span class="status-dot"></span>Frozen selections</span><span class="soft-pill">Prototype · saved sample data</span></div></div>
+  <main class="page-area">
+   <!-- SCREEN 1: DATA OVERVIEW -->
+   <section class="view active" id="view-overview">
+    <div class="hero"><div><div class="kicker">01 / Data overview</div><h1>Know the hours. Trust the source.</h1><p>Audit hourly records, examine missing timestamps and rental patterns, and compare Training and Validation count distributions.</p></div><div class="hero-right"><button class="btn" id="download-audit">↓ Download audit CSV</button></div></div>
+    <div class="kpis">
+     <div class="kpi emphasis"><div class="overline">Observed hourly records</div><div class="number mono">17,379</div><div class="sub">UCI hour.csv · 2011–2012</div></div>
+     <div class="kpi"><div class="overline">Missing hourly timestamps</div><div class="number mono">165</div><div class="sub">Absent rows ≠ zero rentals</div></div>
+     <div class="kpi"><div class="overline">Duplicate / excluded</div><div class="number mono">0 <small class="muted" style="font-size:15px">/ 0</small></div><div class="sub">Source audit results</div></div>
+     <div class="kpi"><div class="overline">Observed test hours</div><div class="number mono">3,632</div><div class="sub">Aug 1 – Dec 31, 2012</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Explore observed timestamps</h2><p>Date range affects the overview only. Missing hours are never filled with artificial outcomes.</p></div><span class="tag neutral">Source period · 2011–2012</span></div>
+      <div class="inputrow"><div class="field"><label for="overview-start">From date</label><input id="overview-start" type="date" min="2011-01-01" max="2012-12-31" value="2011-01-01"></div><div class="field"><label for="overview-end">To date</label><input id="overview-end" type="date" min="2011-01-01" max="2012-12-31" value="2012-12-31"></div><button class="btn primary" id="apply-overview">Apply date range</button></div>
+      <div class="line-meta" id="overview-range-label"><span>Selected: 2011-01-01 → 2012-12-31</span><span>Full-period counters shown above</span></div>
+    </div>
+    <div class="two-col">
+     <div class="panel"><div class="panel-head"><div><h2>Hourly rental counts & gaps</h2><p>Actual UCI observations from a small documented example. The complete app will show the full selected timeline.</p></div><span class="tag neutral">cnt / rentals per hour</span></div>
+      <div class="chart" id="audit-chart"></div><div class="graph-note">Source example: 2012-08-01, 06:00–08:00 · actual recorded counts</div>
+      <div class="notice"><strong>Why gaps matter</strong> · 2011-01-02 04:00: <b>3</b> rentals; 05:00: <b>missing row</b>; 06:00: <b>2</b> rentals. The missing hour is not plotted as zero.</div>
+     </div>
+     <div class="panel"><div class="panel-head"><div><h2>Patterns by hour and workday</h2><p>Mean rentals per target hour and working-day status, with sample sizes.</p></div></div>
+      <div class="placeholder" style="min-height:210px;flex-direction:column;gap:10px"><span style="font-size:27px">◫</span><strong>24-hour × workingday comparison</strong><span style="max-width:320px">The implemented app will calculate mean <code>cnt</code> and group <code>n</code> from <code>hour.csv</code> for the selected date range.</span></div>
+      <div class="graph-note">No invented hourly averages are shown in this design preview.</div><div class="table-wrap" style="margin-top:15px;max-height:175px;overflow-y:auto"><table class="data-table"><thead><tr><th>Hour</th><th class="right">Nonworking mean</th><th class="right">n</th><th class="right">Working mean</th><th class="right">n</th></tr></thead><tbody id="overview-group-table"></tbody></table></div>
+     </div>
+    </div>
+    <div class="two-col">
+     <div class="panel"><div class="panel-head"><div><h2>Source records & field definitions</h2><p>One row = one recorded system-wide hour. Weather is in supplied normalized units.</p></div></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Timestamp</th><th>cnt</th><th>temp</th><th>hum</th><th>windspeed</th></tr></thead><tbody>
+       <tr><td>2012-08-01 06:00</td><td>185</td><td>0.64</td><td>0.78</td><td>0.1343</td></tr>
+       <tr><td>2012-08-01 07:00</td><td>487</td><td>0.64</td><td>0.83</td><td>0.1343</td></tr>
+       <tr><td>2012-08-01 08:00</td><td>681</td><td>0.66</td><td>0.78</td><td>0.1940</td></tr>
+      </tbody></table></div>
+      <div class="notice">Excluded from predictors: <strong>target-hour cnt/weather, instant, casual, registered</strong>. Known calendar and completed earlier hours are permitted.</div>
+     </div>
+     <div class="panel"><div class="panel-head"><div><h2>Chronological splits</h2><p>Fit, choose settings and evaluate in chronological order.</p></div></div>
+      <div class="score-pair"><div><strong>Training</strong><div class="muted tiny">2011-01-01 to 2012-04-30</div></div><strong class="mono">11,539</strong></div>
+      <div class="score-pair"><div><strong>Validation</strong><div class="muted tiny">2012-05-01 to 2012-07-31</div></div><strong class="mono">2,208</strong></div>
+      <div class="score-pair"><div><strong>Final test</strong><div class="muted tiny">2012-08-01 to 2012-12-31</div></div><strong class="mono">3,632</strong></div>
+      <div class="notice"><strong>Fixed boundaries.</strong> Changing an overview date filter does not change model fitting, validation selection or full-test metrics.</div>
+     </div>
+    </div>
+    <div class="panel" id="count-distribution-panel"><div class="panel-head"><div><h2>Count distribution · Training vs Validation</h2><p>Shared bins defined using Training quantiles (20/40/60/80%). Fixed periods, unaffected by overview date filters.</p></div><span class="tag">TV = 0.25746</span></div>
+      <div class="two-col"><div><div class="chart" id="dist-chart"></div><div class="legend"><span><i style="background:var(--accent)"></i>Training proportion</span><span><i style="background:var(--accent2)"></i>Validation proportion</span></div></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Count bin</th><th class="right">Train n</th><th class="right">Train %</th><th class="right">Valid n</th><th class="right">Valid %</th></tr></thead><tbody id="dist-table"></tbody></table><div class="line-meta"><span>Training n = 11,539</span><span>Validation n = 2,208</span></div></div></div>
+    </div>
+   </section>
+   <!-- SCREEN 2: FORECAST ONE HOUR -->
+   <section class="view" id="view-forecast">
+    <div class="hero"><div><div class="kicker">02 / Historical replay</div><h1>Forecast first. Reveal later.</h1><p>Select a recorded Test hour and a frozen model. Calculate using earlier-hour information; reveal the actual outcome only in a separate step.</p></div><div class="hero-right"><span class="soft-pill">Final test · Aug–Dec 2012</span></div></div>
+    <div class="panel"><div class="inputrow"><div class="field" style="flex:1.7"><label for="forecast-hour">Recorded test timestamp</label><select id="forecast-hour"></select></div><div class="field"><label for="forecast-model">Saved model</label><select id="forecast-model"></select></div><button class="btn primary" id="run-forecast">◎ Forecast</button><button class="btn" id="reveal-count" disabled>Reveal actual count</button></div>
+      <div class="notice">Design prototype embeds verified <strong>Bayesian</strong> examples for selected hours; the final Streamlit app will list all <b>3,632</b> observed test timestamps and load any of the five saved model objects. Changing a selection clears the old forecast and revealed outcome.</div>
+    </div>
+    <div class="two-col">
+      <div class="panel"><div class="panel-head"><div><h2>Forecast output</h2><p id="forecast-context">Choose an hour and model, then press Forecast.</p></div><span class="tag" id="forecast-status">Outcome hidden</span></div><div class="result-zone" id="forecast-output"><div class="empty-state"><div class="symbol">◎</div>Ready for a historical replay</div></div><div id="reveal-output"></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Frozen model reference</h2><p>Saved training fit · Validation selected · No retraining.</p></div></div><div id="forecast-metadata"></div><hr class="sep"><div class="notice"><strong>Prediction boundary</strong><br>Target-hour rentals and target-hour weather are never passed to the predictor. Actual count is read only after Reveal.</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Inputs used & source provenance</h2><p>Calendar known at issue time; seven historical predictors from completed earlier hours, including missing flags and saved median replacements.</p></div><span class="tag neutral">Source timestamps / normalized weather</span></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Input / meaning</th><th class="right">Raw value</th><th>Source time / window</th><th>Missing?</th><th class="right">Replacement</th><th>Used?</th></tr></thead><tbody id="forecast-inputs"></tbody></table></div>
+    </div>
+   </section>
+   <!-- SCREEN 3: COMPARE MODELS -->
+   <section class="view" id="view-compare">
+    <div class="hero"><div><div class="kicker">03 / Fixed final-test benchmark</div><h1>Compare without reselecting.</h1><p>All five saved methods score the same 3,632 observed Test hours. The Bayesian default was selected on Validation, not on Test.</p></div><div class="hero-right"><button class="btn" id="download-metrics">↓ Download full metrics CSV</button></div></div>
+    <div class="three-col"><div class="kpi emphasis"><div class="overline">Validation-selected default</div><div class="number" style="font-size:24px">Bayesian</div><div class="sub">Lowest frozen Validation MAE</div></div><div class="kpi"><div class="overline">Test MAE · default</div><div class="number mono">48.955</div><div class="sub">rentals per hour</div></div><div class="kpi"><div class="overline">Common Test sample</div><div class="number mono">3,632</div><div class="sub">Aug 1 – Dec 31, 2012</div></div></div>
+    <div class="two-col">
+     <div class="panel"><div class="panel-head"><div><h2>Full-test model scores</h2><p>Fixed scores, not affected by the chart model/date filter. Lower MAE and RMSE is better.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Model</th><th class="right">MAE</th><th class="right">RMSE</th><th class="right">Test n</th><th class="right">Fit seconds</th></tr></thead><tbody id="metrics-table"></tbody></table></div><div class="graph-note">Fit times represent the selected estimator's Phase 1 fit call; no search/preprocessing time included.</div></div>
+     <div class="panel"><div class="panel-head"><div><h2>Validation selection — frozen</h2><p>The choice made before final-test evaluation.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Model</th><th class="right">Validation MAE</th><th>Selected default?</th></tr></thead><tbody id="validation-table"></tbody></table></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Actual vs predicted · time plot</h2><p>The final app reads hourly points from <code>predictions.csv</code> and exports exactly the displayed model/date rows.</p></div><button id="download-displayed" class="btn">↓ Download displayed forecasts CSV</button></div>
+      <div class="inputrow"><div class="field"><label for="compare-model">Model</label><select id="compare-model"></select></div><div class="field"><label for="compare-start">From (Test)</label><input type="date" id="compare-start" min="2012-08-01" max="2012-12-31" value="2012-08-01"></div><div class="field"><label for="compare-end">To (Test)</label><input type="date" id="compare-end" min="2012-08-01" max="2012-12-31" value="2012-12-31"></div><button id="apply-compare" class="btn primary">Update chart</button></div>
+      <div class="line-meta" id="compare-label">Bayesian · Test · 2012-08-01 → 2012-12-31</div><div id="compare-chart" class="chart" style="min-height:285px"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Recorded count</span><span><i style="background:var(--accent2)"></i>Point forecast</span></div><div id="compare-note" class="graph-note">This HTML preview uses verified saved Bayesian sample points; final application draws the full selected hourly time series.</div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>Poisson probability score</h2><p>Separate count-probability score · not comparable with Gaussian density.</p></div><span class="tag neutral">Poisson / Test</span></div><div class="half-col"><div><div class="summary-accent mono">25.7144 <span class="muted" style="font-size:12px;font-weight:600">nats/hour</span></div><div class="small muted">Mean negative log probability</div></div><div><div class="summary-accent mono">3,632</div><div class="small muted">Observed test hours evaluated</div></div></div></div>
+   </section>
+   <!-- SCREEN 4: INSPECT MODEL BEHAVIOUR -->
+   <section class="view" id="view-inspect">
+    <div class="hero"><div><div class="kicker">04 / Model behaviour</div><h1>Understand why forecasts miss.</h1><p>Inspect regularisation, historical information, calibration, largest errors and signed residuals — without changing fitted models.</p></div><div class="hero-right"><span class="soft-pill">Frozen test & validation evidence</span></div></div>
+    <div class="tabs" role="tablist" aria-label="Required model behaviour panels">
+     <button class="tab active" data-tab="regularisation">Regularisation</button>
+     <button class="tab" data-tab="history">History experiment</button>
+     <button class="tab" data-tab="coverage">Interval coverage</button>
+     <button class="tab" data-tab="errors">Largest errors</button>
+     <button class="tab" data-tab="residuals">Residuals by hour</button>
+    </div>
+    <div class="tab-panel active" id="tab-regularisation">
+     <div class="half-col"><div class="panel"><div class="panel-head"><div><h2>Lasso penalty vs Validation MAE</h2><p>Eight tested penalties; logarithmic horizontal ordering.</p></div></div><div class="chart" id="lasso-mae-chart"></div></div><div class="panel"><div class="panel-head"><div><h2>Penalty vs retained coefficients</h2><p>Nonzero encoded predictors, excluding intercept.</p></div></div><div class="chart" id="lasso-count-chart"></div></div></div>
+     <div class="panel"><div class="panel-head"><div><h2>Inspect saved Lasso coefficients</h2><p>Choose a penalty to see its coefficients, sparsity and intercept. The comparison table shows which named coefficients become zero.</p></div><span class="tag">Selected α = 1e-5</span></div><div class="inputrow"><div class="field" style="max-width:250px"><label for="lasso-penalty">Lasso alpha</label><select id="lasso-penalty"></select></div><div class="field" style="max-width:300px"><label>Intercept (shown separately)</label><div class="big-result" style="font-size:22px;margin:5px 0" id="lasso-intercept"></div></div><div class="field" style="max-width:290px"><label>Nonzero predictor columns</label><div class="big-result" style="font-size:22px;margin:5px 0" id="lasso-sparsity"></div></div></div>
+      <div class="half-col" style="margin-top:15px"><div class="table-wrap"><table class="data-table"><thead><tr><th>Encoded feature</th><th class="right">Coefficient</th><th>Status</th></tr></thead><tbody id="lasso-coeff-table"></tbody></table></div><div class="table-wrap"><table class="data-table"><thead id="lasso-compare-head"></thead><tbody id="lasso-compare-table"></tbody></table></div></div>
+      <div class="graph-note">Design preview displays 9 named coefficient examples from the saved 59-column path; the final app will expose the full saved coefficient table and cross-penalty comparison.</div>
+     </div>
+    </div>
+    <div class="tab-panel" id="tab-history"><div class="panel"><div class="panel-head"><div><h2>Does earlier information help?</h2><p>Ridge fitted on Training and selected separately using the same 2,208 Validation hours.</p></div><span class="tag neutral">Validation experiment</span></div>
+      <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi emphasis"><div class="overline">Calendar-only minus full MAE</div><div class="number mono">+64.940</div><div class="sub">rentals/hour · positive means full model is better</div></div><div class="kpi"><div class="overline">Relative reduction</div><div class="number mono">56.39%</div><div class="sub">versus calendar-only Ridge</div></div></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Input set</th><th>Inputs included</th><th class="right">Selected alpha</th><th class="right">Validation n</th><th class="right">Validation MAE</th></tr></thead><tbody><tr><td><strong>Calendar only</strong></td><td>Hour, weekday, month, holiday, workingday</td><td class="right mono">0.0001</td><td class="right">2,208</td><td class="right mono">115.167844</td></tr><tr class="highlight-row"><td><strong>Full required inputs</strong></td><td>Calendar + counts (1/24/168h), mean 24h, previous-hour weather, 7 flags</td><td class="right mono">0.0001</td><td class="right">2,208</td><td class="right mono">50.228290</td></tr></tbody></table></div>
+      <div class="notice"><strong>Interpretation:</strong> Additional historical inputs are associated with lower Validation error. This experiment includes counts and weather together; it does not prove the contribution of either one alone.</div>
+     </div></div>
+    <div class="tab-panel" id="tab-coverage"><div class="panel"><div class="panel-head"><div><h2>Coverage vs nominal prediction intervals</h2><p>Only models with a predictive distribution: Poisson and Bayesian. Test period, fixed endpoints.</p></div></div>
+      <div class="inputrow"><div class="field" style="max-width:240px"><label for="coverage-model">Predictive model</label><select id="coverage-model"><option value="bayesian">Bayesian</option><option value="poisson">Poisson</option></select></div><div class="field" style="max-width:220px"><label for="coverage-level">Nominal level</label><select id="coverage-level"><option value="80">80% interval</option><option value="95">95% interval</option></select></div></div>
+      <div class="half-col" style="margin-top:17px"><div class="kpi emphasis"><div class="overline">Observed full-test coverage</div><div class="number mono" id="coverage-main">72.41%</div><div class="sub" id="coverage-sub">Nominal 80% · 3,632 hours</div></div><div class="kpi"><div class="overline">Mean interval width</div><div class="number mono" id="coverage-width">124.86</div><div class="sub">rentals/hour · narrower is not automatically better</div></div></div>
+      <div class="chart" id="coverage-chart" style="min-height:260px"></div><div class="graph-note">Hour-of-day observed coverage (%) · dashed reference = nominal target.</div>
+      <div class="half-col" style="margin-top:12px"><div><h3>Coverage by hour of day</h3><div class="table-wrap" style="max-height:380px;overflow:auto"><table class="data-table"><thead><tr><th>Hour</th><th class="right">n</th><th class="right">Observed</th><th class="right">Nominal</th><th class="right">Mean width</th></tr></thead><tbody id="coverage-hours"></tbody></table></div></div><div><h3>Coverage by workingday</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Status</th><th class="right">n</th><th class="right">Observed</th><th class="right">Nominal</th><th class="right">Mean width</th></tr></thead><tbody id="coverage-days"></tbody></table></div><div class="notice"><strong>Observed undercoverage is a model finding, not a UI failure.</strong> The original intervals are preserved; there is no recalibration using Test outcomes.</div></div></div>
+     </div></div>
+    <div class="tab-panel" id="tab-errors"><div class="two-col"><div class="panel"><div class="panel-head"><div><h2>10 largest absolute Test errors</h2><p>Frozen default: Bayesian · selected on Validation. Click a row to inspect inputs.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Timestamp</th><th class="right">Actual</th><th class="right">Forecast</th><th class="right">Signed</th><th class="right">Absolute</th></tr></thead><tbody id="errors-table"></tbody></table></div></div><div class="panel"><div class="panel-head"><div><h2>Selected forecast details</h2><p id="error-detail-heading">Choose an error case to inspect its calendar and historical evidence.</p></div></div><div id="error-detail"></div></div></div></div>
+    <div class="tab-panel" id="tab-residuals"><div class="panel"><div class="panel-head"><div><h2>Average signed residual by hour</h2><p>Frozen default Bayesian · full Test period · actual minus forecast. Positive means underprediction; negative means overprediction.</p></div><span class="tag neutral">24 groups</span></div>
+      <div id="residual-chart" class="chart" style="min-height:300px"></div><div class="graph-note">Zero reference separates positive and negative signed residuals. Opposing errors may cancel.</div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Target hour</th><th class="right">Mean signed residual</th><th class="right">Observed n</th></tr></thead><tbody id="residual-table"></tbody></table></div>
+     </div></div>
+   </section>
+   <div style="margin-top:32px;color:var(--muted);font-size:10px;border-top:1px solid var(--border);padding-top:17px">DESIGN CONCEPT ONLY · Foundations of Data Science, Option B · Prototypes embed selected verified saved results. The final Python browser app must read full saved artifacts, reproduce exact per-hour forecasts, implement all four screens and provide required CSV exports.</div>
+  </main>
+ </div>
+</div><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const DATA = {"metrics":[["seasonal_baseline","Seasonal baseline",115.8182826859,162.581073764,123.884705624,0.0015931],["ridge","Ridge",48.9554386532,73.415186623,50.228289527,0.0044471],["lasso","Lasso",48.9554947008,73.415225082,50.228319038,0.0273788],["poisson","Poisson",86.6301558702,174.70350757,83.96077575,0.102408],["bayesian","Bayesian",48.9554381375,73.415186086,50.228288913,0.0029446]],"bins":[["0–23",2350,300,20.3657163,13.5869565],["24–81",2271,263,19.6810815,11.9112319],["82–154",2304,199,19.9670682,9.0126812],["155–263",2317,438,20.0797296,19.8369565],["264+",2297,1008,19.9064044,45.6521739]],"lasso":[["1e-5",1e-05,50.228319,55,148.581146],["1e-4",0.0001,50.228592,55,148.582781],["0.001",0.001,50.23132,55,148.599277],["0.01",0.01,50.25958,53,148.620887],["0.1",0.1,50.727915,42,147.835475],["1",1,54.621723,14,151.166216],["10",10,57.342291,3,154.439986],["100",100,156.451883,2,154.439986]],"coeff":{"cnt_lag_1h":[87.058,87.0561,87.0371,86.847,84.8811,68.604,57.1525,11.8904],"cnt_lag_24h":[17.404,17.4044,17.4083,17.4462,17.8451,25.6604,27.8857,0],"cnt_mean_24h":[-2.3396,-2.3386,-2.3287,-2.2294,-1.2641,0,0,0],"temp_lag_1h":[11.6272,11.6221,11.5705,11.0536,7.0505,2.8143,0,0],"hum_lag_1h":[-7.5131,-7.5131,-7.5135,-7.5169,-7.4459,-7.21,0,0],"hour_8":[88.3462,88.3428,88.3084,88.1082,86.568,46.2939,0,0],"hour_17":[75.9066,75.907,75.9112,76.099,77.764,39.8482,0,0],"holiday":[-5.7209,-5.7158,-5.6643,-5.1499,-0.7176,0,0,0],"workingday":[1.445,1.4449,1.4442,1.4378,1.4031,0,0,0]},"errors":[["2012-10-02 08:00",134,547.795021688,485.291191007,610.298852369,452.203661712,643.386381664,[8,2,10,0,1,260,784,805,273.041666667,0.58,0.83,0.1045]],["2012-09-25 17:00",967,576.186921374,513.676836685,638.697006063,480.585996717,671.787846031,[17,2,9,0,1,495,898,338,312.375,0.66,0.39,0.2985]],["2012-09-08 16:00",114,495.703409646,433.227755374,558.179063919,400.155141769,591.251677524,[16,6,9,0,0,512,470,462,352,0.56,0.88,0.2537]],["2012-09-06 09:00",123,473.810964561,411.391031252,536.23089787,378.347914542,569.274014579,[9,4,9,0,1,646,290,396,293.458333333,0.7,0.79,0]],["2012-10-09 08:00",713,365.784564301,303.342252935,428.226875667,270.287289998,461.281838431,[8,2,10,0,1,362,397,134,237.958333333,0.38,0.83,0.2537]],["2012-11-30 08:00",729,389.075372724,326.556898145,451.593847303,293.461616838,484.689128609,[8,5,11,0,1,352,679,94,221.958333333,0.22,0.8,0]],["2012-09-10 08:00",730,398.318897464,335.797529027,460.840265901,302.700715804,493.937079124,[8,1,9,0,1,447,170,127,350.375,0.52,0.68,0.2239]],["2012-10-07 17:00",157,485.205203409,422.794875936,547.615530881,389.756844249,580.653562568,[17,0,10,0,0,333,610,575,209.041666667,0.4,0.82,0.1642]],["2012-10-19 17:00",425,738.33288015,675.857182619,800.80857768,642.784546114,833.881214185,[17,5,10,0,1,565,890,837,291.041666667,0.62,0.69,0.3582]],["2012-08-20 19:00",299,603.562086449,541.07053414,666.053638759,507.989504621,699.134668277,[19,1,8,0,1,815,341,555,265.375,0.62,0.78,0.2537]]],"sample":["2012-08-01 08:00",681,664.377863,601.910522,726.845203,568.84231,759.913416,[8,3,8,0,1,487,760,788,300.416667,0.64,0.83,0.1343]],"residual":[-5.1592,-1.6675,0.3276,-0.2971,2.9739,10.4987,20.7777,50.0786,45.8572,-45.3903,-8.218,16.0919,19.6013,-0.6804,-2.6911,8.413,22.1601,36.3417,-19.2238,-34.3076,-21.8903,-14.5939,-6.6417,-2.3123],"residual_n":[152,151,151,148,150,151,151,151,151,151,151,151,151,152,152,152,152,152,152,152,152,152,152,152],"coverage":{"poisson":{"80":{"overall":[23.4581,37.4661],"hour":[[28.9,23.8,14.6,27.7,60,14.6,1.3,2,8.6,7.9,15.2,36.4,30.5,33.6,34.9,34.2,21.1,7.2,10.5,19.7,32.9,31.6,30.3,35.5],[18.8,14.5,12,8.6,6.1,10.8,21.9,39,58.7,47.6,37.9,41.2,47.3,48.7,46.9,47.5,54.1,70.9,71.8,57.2,44.5,36.8,30.8,24.4]],"workingday":[[0,1175,18,35.6],[1,2457,26.1,38.3]]},"95":{"overall":[34.7742,57.2679],"hour":[[43.4,32.5,25.8,52,82,27.8,5.3,2,13.9,10.6,21.2,56.3,41.1,52,53.3,46.7,34.2,13.2,18.4,25,42.8,46.1,44.1,45.4],[28.6,22.2,18.3,13.2,9.2,16.5,33.4,59.6,89.8,72.8,57.9,62.9,72.3,74.4,71.7,72.5,82.6,108.4,109.8,87.4,68,56.3,47,37.2]],"workingday":[[0,1175,26.1,54.4],[1,2457,38.9,58.6]]}},"bayesian":{"80":{"overall":[72.4119,124.8623],"hour":[[96.7,99.3,99.3,100,100,100,83.4,27.8,30.5,13.2,40.4,81.5,70.9,82.2,79.6,76.3,49.3,17.8,60.5,67.8,80.9,86.2,96.7,98],[124.8,124.8,124.8,124.9,124.9,124.8,124.8,124.9,125,124.9,124.8,124.8,124.9,124.9,124.9,124.9,124.9,124.9,124.9,124.9,124.8,124.8,124.8,124.8]],"workingday":[[0,1175,71.1,124.9],[1,2457,73,124.9]]},"95":{"overall":[83.6729,190.9603],"hour":[[98.7,100,100,100,100,100,99.3,48.3,50.3,29.8,72.2,91.4,88.7,92.1,92.8,89.5,75,28.3,78.3,83.6,95.4,96.7,98.7,99.3],[190.9,190.9,190.9,190.9,191,190.9,190.9,191,191.1,191,190.9,190.9,191,191,191,191,191,191.1,191.1,191,190.9,190.9,190.9,190.9]],"workingday":[[0,1175,83.1,191],[1,2457,84,191]]}}}};
+const $ = id => document.getElementById(id);
+const fmt=(value,d=2)=>Number(value).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const hesc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const MODEL_ORDER=DATA.metrics.map(x=>x[0]);
+const MODEL_NAMES=Object.fromEntries(DATA.metrics.map(x=>[x[0],x[1]]));
+const ALPHAS={seasonal_baseline:'—',ridge:'1e-4',lasso:'1e-5',poisson:'1e-5',bayesian:'1e-8'};
+const OBS_KEYS=['hour','weekday','month','holiday','workingday','cnt_lag_1h','cnt_lag_24h','cnt_lag_168h','cnt_mean_24h','temp_lag_1h','hum_lag_1h','windspeed_lag_1h'];
+const OBS_NAMES=['Hour','Weekday (Sunday=0)','Month','Holiday','Workingday','Count at t−1 hour','Count at t−24 hours','Count at t−168 hours','Mean of previous 24 complete hours','Temperature at t−1 (normalized)','Humidity at t−1 (normalized)','Wind speed at t−1 (normalized)'];
+const WEEKDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SAMPLES=[DATA.sample,...DATA.errors];
+let currentForecast=null, currentModel='bayesian', currentHour=DATA.sample[0];
+let currentCompareRows=[];
+let currentError=0;
+
+function toast(message){let el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast._id);toast._id=setTimeout(()=>el.classList.remove('show'),3300)}
+function setScreen(id){document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+id));document.querySelectorAll('.nav-btn').forEach(el=>{let yes=el.dataset.view===id;el.classList.toggle('active',yes);el.setAttribute('aria-current',yes?'page':'false')});$('crumb').textContent=({overview:'Data overview',forecast:'Forecast one hour',compare:'Compare models',inspect:'Inspect behaviour'})[id];window.scrollTo({top:0,behavior:'smooth'})}
+function setTab(id){document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('active',el.dataset.tab===id));document.querySelectorAll('.tab-panel').forEach(el=>el.classList.toggle('active',el.id==='tab-'+id));}
+function downloadCSV(filename,headers,rows){const wrap=v=>{if(v===null||v===undefined)return '';const s=String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};const csv=[headers,...rows].map(row=>row.map(wrap).join(',')).join('\r\n');const blob=new Blob([csv+'\r\n'],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV prepared: '+filename)}
+const pad=n=>String(n).padStart(2,'0');
+function shiftTimestamp(datetime,offset){let dt=new Date(datetime.replace(' ','T')+':00Z');dt.setUTCHours(dt.getUTCHours()+offset);return `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth()+1)}-${pad(dt.getUTCDate())} ${pad(dt.getUTCHours())}:00`;}
+function valText(n){return Number.isInteger(n)?fmt(n,0):fmt(n,4).replace(/0+$/,'').replace(/\.$/,'')}
+function datasetTime(row){return row[0]}
+function valuesFor(row){return Object.fromEntries(OBS_KEYS.map((name,i)=>[name,row[7][i]]))}
+function sourceFor(key,time){if(['hour','weekday','month','holiday','workingday'].includes(key))return 'Target calendar · known ahead';if(key==='cnt_lag_1h'||key==='temp_lag_1h'||key==='hum_lag_1h'||key==='windspeed_lag_1h')return shiftTimestamp(time,-1);if(key==='cnt_lag_24h')return shiftTimestamp(time,-24);if(key==='cnt_lag_168h')return shiftTimestamp(time,-168);if(key==='cnt_mean_24h')return shiftTimestamp(time,-24)+' → '+shiftTimestamp(time,-1);return '—'}
+function inputTableHTML(row,model){let o=valuesFor(row);return OBS_KEYS.map((key,i)=>{let used=model!=='seasonal_baseline'||key==='hour'||key==='workingday';let value=key==='weekday'?`${o[key]} · ${WEEKDAYS[o[key]]}`:valText(o[key]);return `<tr><td><strong>${OBS_NAMES[i]}</strong></td><td class="right mono">${hesc(value)}</td><td class="small">${hesc(sourceFor(key,row[0]))}</td><td><span class="tag neutral">No</span></td><td class="right">—</td><td>${used?'<span class="good">Used</span>':'<span class="muted">Unused</span>'}</td></tr>`}).join('')}
+function modelMetadata(model,row){let info=DATA.metrics.find(x=>x[0]===model);return `<div class="score-pair"><span>Model</span><strong>${MODEL_NAMES[model]}</strong></div><div class="score-pair"><span>Saved setting α</span><strong class="mono">${ALPHAS[model]}</strong></div><div class="score-pair"><span>Validation MAE</span><strong class="mono">${fmt(info[4],6)}</strong></div><div class="score-pair"><span>Selected as default</span><strong>${model==='bayesian'?'Yes · Validation':'No'}</strong></div>${model==='bayesian'?'<div class="score-pair"><span>Training noise variance</span><strong class="mono">2,359.961</strong></div>':''}<div class="notice"><strong>Model file</strong><br><code>../phase1/models/${model}.joblib</code></div>`}
+function pointArrayChart(options){let {data,labels,min,max,second,pointsOnly=false,w=690,h=250,ticks=4}=options;const left=47,right=15,top=18,bottom=36,plotW=w-left-right,plotH=h-top-bottom;let a=+min,b=+max,step=(b-a)||1;let x=i=>left+(data.length===1?plotW/2:i*plotW/(data.length-1)),y=v=>top+(b-v)/step*plotH;let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${hesc(options.title||'Data plot')}">`;for(let i=0;i<=ticks;i++){const v=a+i*step/ticks,yy=y(v);svg+=`<line class="gridline" x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}"/><text x="${left-8}" y="${yy+3}" text-anchor="end">${fmt(v,options.decimals??0)}</text>`}svg+=`<line class="axis" x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}"/>`;const line=series=>series.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');if(!pointsOnly){svg+=`<path class="path-one" d="${line(data)}"/>`;if(second)svg+=`<path class="path-two" d="${line(second)}"/>`}else{svg+=`<path class="path-one" style="stroke-dasharray:3 6;opacity:.38" d="${line(data)}"/>`;if(second)svg+=`<path class="path-two" style="stroke-dasharray:3 6;opacity:.38" d="${line(second)}"/>`}
+for(let i=0;i<data.length;i++){svg+=`<circle class="point-one" cx="${x(i)}" cy="${y(data[i])}" r="${data.length>16?3:4}"/>`;if(second)svg+=`<circle class="point-two" cx="${x(i)}" cy="${y(second[i])}" r="${data.length>16?3:4}"/>`;if(labels && (data.length<=10 || i%Math.ceil(data.length/7)===0)){svg+=`<text x="${x(i)}" y="${h-12}" text-anchor="middle">${hesc(labels[i])}</text>`}}
+return svg+'</svg>'}
+function groupedBarChart(labels,a,b,max){const w=690,h=260,left=47,right=15,top=17,bottom=42,plotH=h-top-bottom,plotW=w-left-right;let out=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Training and validation distributions">`;for(let j=0;j<=5;j++){let n=j*max/5,yy=top+plotH*(1-n/max);out+=`<line class="gridline" x1="${left}" x2="${w-right}" y1="${yy}" y2="${yy}"/><text x="${left-8}" y="${yy+4}" text-anchor="end">${fmt(n,0)}%</text>`}let per=plotW/labels.length,bar=per*.29;labels.forEach((label,i)=>{let x=left+per*i+per*.17;out+=`<rect class="bar-one" rx="3" x="${x}" y="${top+plotH*(1-a[i]/max)}" width="${bar}" height="${plotH*a[i]/max}"/><rect class="bar-two" rx="3" x="${x+bar+4}" y="${top+plotH*(1-b[i]/max)}" width="${bar}" height="${plotH*b[i]/max}"/><text x="${left+per*(i+.5)}" y="${h-16}" text-anchor="middle">${label}</text>`});return out+'</svg>'}
+function coverageBars(arr,target){const w=930,h=250,left=36,right=15,top=16,bottom=39,plotH=h-top-bottom,plotW=w-left-right,per=plotW/24;let svg=`<svg viewBox="0 0 ${w} ${h}" aria-label="Observed interval coverage percent by hour">`;for(let k=0;k<=4;k++){let v=k*25,yy=top+plotH*(1-v/100);svg+=`<line class="gridline" x1="${left}" x2="${w-right}" y1="${yy}" y2="${yy}"/><text x="${left-7}" y="${yy+3}" text-anchor="end">${v}</text>`}for(let i=0;i<24;i++){let v=arr[i];let x=left+i*per+2;svg+=`<rect class="bar-one" opacity="${v<target?'0.72':'1'}" x="${x}" y="${top+plotH*(1-v/100)}" width="${Math.max(4,per-5)}" height="${plotH*v/100}" rx="2"/>`;if(i%2===0)svg+=`<text x="${left+(i+.5)*per}" y="${h-14}" text-anchor="middle">${pad(i)}</text>`}let targetY=top+plotH*(1-target/100);svg+=`<line x1="${left}" x2="${w-right}" y1="${targetY}" y2="${targetY}" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="6 5"/>`;return svg+'</svg>'}
+function residualBars(a){const w=930,h=265,left=43,right=15,top=15,bottom=39,per=(w-left-right)/24,range=60,plotH=h-top-bottom,mid=top+plotH/2;let svg=`<svg viewBox="0 0 ${w} ${h}" aria-label="Mean signed residual by target hour">`;for(let k of [-60,-30,0,30,60]){let yy=mid-k/range*(plotH/2);svg+=`<line class="${k===0?'axis':'gridline'}" x1="${left}" x2="${w-right}" y1="${yy}" y2="${yy}"/><text x="${left-8}" y="${yy+3}" text-anchor="end">${k}</text>`}for(let i=0;i<24;i++){let v=a[i],yy=mid-v/range*(plotH/2),x=left+i*per+3;svg+=`<rect class="${v<0?'bar-two':'bar-one'}" x="${x}" y="${Math.min(mid,yy)}" height="${Math.max(1,Math.abs(mid-yy))}" width="${Math.max(4,per-6)}" rx="2"/>`;if(i%2===0)svg+=`<text x="${left+(i+.5)*per}" y="${h-14}" text-anchor="middle">${pad(i)}</text>`}return svg+'</svg>'}
+function initOverview(){
+ $('audit-chart').innerHTML=pointArrayChart({data:[185,487,681],labels:['06:00','07:00','08:00'],min:0,max:800,title:'Real observed August 1 hourly counts'});
+ $('dist-chart').innerHTML=groupedBarChart(DATA.bins.map(x=>x[0]),DATA.bins.map(x=>x[3]),DATA.bins.map(x=>x[4]),50);
+ $('overview-group-table').innerHTML=Array.from({length:24},(_,hour)=>`<tr><td>${pad(hour)}:00</td><td class="right muted">—</td><td class="right muted">—</td><td class="right muted">—</td><td class="right muted">—</td></tr>`).join('');
+ $('dist-table').innerHTML=DATA.bins.map(r=>`<tr><td>${r[0]}</td><td class="right mono">${fmt(r[1],0)}</td><td class="right mono">${fmt(r[3],2)}%</td><td class="right mono">${fmt(r[2],0)}</td><td class="right mono">${fmt(r[4],2)}%</td></tr>`).join('');
+ $('apply-overview').onclick=()=>{let a=$('overview-start').value,b=$('overview-end').value;if(!a||!b||a>b){toast('Choose a valid overview date range');return}$('overview-range-label').innerHTML=`<span>Selected: ${a} → ${b}</span><span>Preview only · full app recalculates from hour.csv</span>`;const inRange=a<='2012-08-01'&&b>='2012-08-01';$('audit-chart').innerHTML=inRange?pointArrayChart({data:[185,487,681],labels:['06:00','07:00','08:00'],min:0,max:800}):'<div class="placeholder">No embedded example in this range. The real app will display the recorded hours and gaps from hour.csv.</div>';toast('Preview range updated · model splits remain fixed');};
+ $('download-audit').onclick=()=>downloadCSV('data_audit_preview.csv',['scope','observed_hours','missing_hours','duplicate_groups','excluded_rows'],[['full',17379,165,0,0],['training',11539,125,0,0],['validation',2208,0,0,0],['test',3632,40,0,0]]);
+}
+function populateModelSelect(id){$(id).innerHTML=DATA.metrics.map(m=>`<option value="${m[0]}" ${m[0]==='bayesian'?'selected':''}>${m[1]}${m[0]==='bayesian'?' · default':''}</option>`).join('')}
+function clearForecast(){currentForecast=null;$('forecast-output').innerHTML='<div class="empty-state"><div class="symbol">◎</div>Press Forecast to calculate a historical replay</div>';$('reveal-count').disabled=true;$('reveal-output').innerHTML='';$('forecast-status').textContent='Outcome hidden'}
+function initForecast(){
+ populateModelSelect('forecast-model');$('forecast-hour').innerHTML=SAMPLES.map((r,i)=>`<option value="${hesc(r[0])}">${r[0]}${i===0?' · worked example':''}</option>`).join('');
+ $('forecast-model').onchange=()=>{currentModel=$('forecast-model').value;clearForecast();showForecastInputs()};$('forecast-hour').onchange=()=>{currentHour=$('forecast-hour').value;clearForecast();showForecastInputs()};
+ $('run-forecast').onclick=()=>{const row=SAMPLES.find(x=>x[0]===currentHour);currentForecast=currentModel==='bayesian'?row:null;$('reveal-output').innerHTML='';$('forecast-status').textContent='Outcome hidden';$('forecast-context').textContent=`${row[0]} · ${MODEL_NAMES[currentModel]} · Test`;
+  if(currentModel!=='bayesian'){$('forecast-output').innerHTML=`<div class="placeholder" style="min-height:190px"><div><strong>${MODEL_NAMES[currentModel]} forecast is not embedded in this HTML design preview.</strong><p>In the final Python app, the saved <code>${currentModel}.joblib</code> model produces a real forecast for any selected observed Test hour.</p></div></div>`;$('reveal-count').disabled=true;toast('Design preview: real per-hour values available for Bayesian examples');return}
+  let i80=`[${fmt(row[3],2)}, ${fmt(row[4],2)}]`,i95=`[${fmt(row[5],2)}, ${fmt(row[6],2)}]`;
+  const varKnown=row[0]===DATA.sample[0];$('forecast-output').innerHTML=`<div class="detail-label">Predicted hourly rentals · scored point forecast</div><div class="big-result mono">${fmt(row[2],2)} <small>rentals</small></div><div class="interval-cards"><div class="interval-card"><div class="label">80% prediction interval</div><div class="val mono">${i80}</div></div><div class="interval-card"><div class="label">95% prediction interval</div><div class="val mono">${i95}</div></div></div>${varKnown?'<div class="line-meta"><span>Noise variance: 2,359.961</span><span>Coefficient variance: 15.970</span><span>Total variance: 2,375.931</span></div>':'<div class="graph-note">The final app shows the saved Bayesian noise, coefficient and total predictive variance for each selected hour.</div>'}`;$('reveal-count').disabled=false;};
+ $('reveal-count').onclick=()=>{if(!currentForecast)return;const row=currentForecast,delta=row[1]-row[2];$('reveal-output').innerHTML=`<hr class="sep"><div class="detail-label">Recorded count · shown only after Reveal</div><div class="big-result mono" style="font-size:32px">${fmt(row[1],0)} <small>actual rentals</small></div><div class="interval-cards"><div class="interval-card"><div class="label">Signed error (actual − forecast)</div><div class="val mono ${delta<0?'bad':'good'}">${delta>0?'+':''}${fmt(delta,2)}</div></div><div class="interval-card"><div class="label">Absolute error</div><div class="val mono">${fmt(Math.abs(delta),2)}</div></div></div>`;$('forecast-status').textContent='Outcome revealed';};
+ showForecastInputs();clearForecast();
+}
+function showForecastInputs(){let row=SAMPLES.find(x=>x[0]===$('forecast-hour').value)||DATA.sample;let model=$('forecast-model').value||'bayesian';currentHour=row[0];currentModel=model;$('forecast-inputs').innerHTML=inputTableHTML(row,model);$('forecast-metadata').innerHTML=modelMetadata(model,row)}
+function initCompare(){populateModelSelect('compare-model');$('metrics-table').innerHTML=DATA.metrics.map(m=>`<tr class="${m[0]==='bayesian'?'highlight-row':''}"><td><strong>${hesc(m[1])}</strong>${m[0]==='bayesian'?' <span class="tag">Default</span>':''}</td><td class="right mono">${fmt(m[2],3)}</td><td class="right mono">${fmt(m[3],3)}</td><td class="right mono">3,632</td><td class="right mono">${fmt(m[5],4)}</td></tr>`).join('');$('validation-table').innerHTML=DATA.metrics.map(m=>`<tr><td>${hesc(m[1])}</td><td class="right mono">${fmt(m[4],6)}</td><td>${m[0]==='bayesian'?'<span class="tag">Yes</span>':'—'}</td></tr>`).join('');
+ $('download-metrics').onclick=()=>downloadCSV('metrics_full_test.csv',['model','period','n_test','mae','rmse','training_time_seconds','is_default','mean_negative_log_probability','coverage_80','mean_width_80','coverage_95','mean_width_95'],DATA.metrics.map(m=>[m[0],'test',3632,m[2],m[3],m[5],m[0]==='bayesian',m[0]==='poisson'?25.714408107900173:'',m[0]==='poisson'?0.2345814978:m[0]==='bayesian'?0.7241189427:'',m[0]==='poisson'?37.46613436:m[0]==='bayesian'?124.8622594:'',m[0]==='poisson'?0.3477422907:m[0]==='bayesian'?0.8367290749:'',m[0]==='poisson'?57.26789648:m[0]==='bayesian'?190.9603468:'']));
+ $('apply-compare').onclick=renderCompareChart;$('compare-model').onchange=renderCompareChart;
+ $('download-displayed').onclick=()=>{if(!currentCompareRows.length){toast('No embedded sample forecast rows for this selection');return}downloadCSV('displayed_forecasts_sample.csv',['timestamp','period','model','actual_count','point_forecast','lower_80','upper_80','lower_95','upper_95'],currentCompareRows.map(r=>[r[0],'test','bayesian',r[1],r[2],r[3],r[4],r[5],r[6]]));};renderCompareChart();
+}
+function renderCompareChart(){let model=$('compare-model').value,start=$('compare-start').value,end=$('compare-end').value;if(!start||!end||start>end){$('compare-chart').innerHTML='<div class="placeholder">Select a valid Test date range.</div>';currentCompareRows=[];return}let rows=SAMPLES.filter(x=>x[0].slice(0,10)>=start&&x[0].slice(0,10)<=end).sort((a,b)=>a[0].localeCompare(b[0]));currentCompareRows=model==='bayesian'?rows:[];$('compare-label').textContent=`${MODEL_NAMES[model]} · Final test · ${start} → ${end} · ${currentCompareRows.length} embedded sample points`;
+ if(model!=='bayesian'){$('compare-chart').innerHTML='<div class="placeholder">Design preview includes actual-vs-predicted sample points for Bayesian only.<br>The finished app plots every saved forecast for the selected model and date range.</div>';$('compare-note').textContent='Other models will read their own records from the saved predictions.csv.';return}
+ if(!rows.length){$('compare-chart').innerHTML='<div class="placeholder">No embedded sample observations for these dates. In the final app, the full saved hourly forecasts will be displayed.</div>';return}
+ let top=Math.ceil(Math.max(...rows.map(x=>Math.max(x[1],x[2])))*1.07/100)*100;
+ $('compare-chart').innerHTML=pointArrayChart({data:rows.map(x=>x[1]),second:rows.map(x=>x[2]),labels:rows.map(x=>x[0].slice(5,10)),min:0,max:top,pointsOnly:true,title:'Recorded versus saved Bayesian forecast at selected sample hours',w:820,h:280});$('compare-note').textContent='Verified saved Bayesian sample hours only (gaps between dates; dashed strokes do not mean continuous observations). The final app plots all observed hourly records in the chosen range.';
+}
+function initInspect(){
+ $('lasso-penalty').innerHTML=DATA.lasso.map(x=>`<option value="${x[0]}">${x[0]}${x[0]==='1e-5'?' · selected':''}</option>`).join('');$('lasso-penalty').onchange=renderLassoTables;
+ const ma=[...DATA.lasso]; $('lasso-mae-chart').innerHTML=pointArrayChart({data:ma.map(x=>x[2]),labels:ma.map(x=>x[0]),min:45,max:160,ticks:5,decimals:0,title:'Lasso validation MAE by alpha'});$('lasso-count-chart').innerHTML=pointArrayChart({data:ma.map(x=>x[3]),labels:ma.map(x=>x[0]),min:0,max:60,ticks:4,title:'Nonzero Lasso predictors by alpha'});
+ const heads=['Encoded feature',...DATA.lasso.map(x=>x[0])];$('lasso-compare-head').innerHTML='<tr>'+heads.map((x,i)=>`<th class="${i?'right':''}">${x}</th>`).join('')+'</tr>';$('lasso-compare-table').innerHTML=Object.entries(DATA.coeff).map(([key,values])=>`<tr><td><strong>${key}</strong></td>${values.map(v=>`<td class="right mono ${Math.abs(v)<1e-8?'muted':''}">${fmt(v,2)}</td>`).join('')}</tr>`).join('');renderLassoTables();
+ $('coverage-model').onchange=renderCoverage;$('coverage-level').onchange=renderCoverage;renderCoverage();
+ $('errors-table').innerHTML=DATA.errors.map((r,i)=>`<tr class="clickable ${i===0?'focused':''}" data-err="${i}"><td>${i+1}</td><td>${r[0]}</td><td class="right mono">${fmt(r[1],0)}</td><td class="right mono">${fmt(r[2],1)}</td><td class="right mono ${r[1]-r[2]<0?'bad':'good'}">${r[1]-r[2]>0?'+':''}${fmt(r[1]-r[2],1)}</td><td class="right mono">${fmt(Math.abs(r[1]-r[2]),1)}</td></tr>`).join('');document.querySelectorAll('#errors-table tr').forEach(el=>el.onclick=()=>renderErrorDetail(+el.dataset.err));renderErrorDetail(0);
+ $('residual-chart').innerHTML=residualBars(DATA.residual);$('residual-table').innerHTML=DATA.residual.map((value,i)=>`<tr><td>${pad(i)}:00</td><td class="right mono ${value>=0?'good':'bad'}">${value>0?'+':''}${fmt(value,2)}</td><td class="right mono">${DATA.residual_n[i]}</td></tr>`).join('');
+}
+function renderLassoTables(){let key=$('lasso-penalty').value;let i=DATA.lasso.findIndex(x=>x[0]===key);if(i<0)return;let alpha=DATA.lasso[i];$('lasso-intercept').textContent=fmt(alpha[4],3);$('lasso-sparsity').textContent=`${alpha[3]} / 59`;$('lasso-coeff-table').innerHTML=Object.entries(DATA.coeff).map(([name,arr])=>{let v=arr[i];return `<tr><td><strong>${name}</strong></td><td class="right mono">${fmt(v,4)}</td><td>${Math.abs(v)<=1e-8?'<span class="tag neutral">Zero</span>':'<span class="good">Nonzero</span>'}</td></tr>`}).join('')}
+function renderCoverage(){let model=$('coverage-model').value,lev=$('coverage-level').value;let d=DATA.coverage[model][lev],arr=d.hour[0],width=d.hour[1];$('coverage-main').textContent=fmt(d.overall[0],2)+'%';$('coverage-width').textContent=fmt(d.overall[1],2);$('coverage-sub').textContent=`Nominal ${lev}% · 3,632 test hours`;$('coverage-chart').innerHTML=coverageBars(arr,+lev);$('coverage-hours').innerHTML=arr.map((v,i)=>`<tr><td>${pad(i)}:00</td><td class="right">${DATA.residual_n[i]}</td><td class="right mono ${v<+lev?'bad':'good'}">${fmt(v,1)}%</td><td class="right">${lev}%</td><td class="right mono">${fmt(width[i],1)}</td></tr>`).join('');$('coverage-days').innerHTML=d.workingday.map(x=>`<tr><td>${x[0]?'Working day (1)':'Nonworking (0)'}</td><td class="right">${fmt(x[1],0)}</td><td class="right mono">${fmt(x[2],1)}%</td><td class="right">${lev}%</td><td class="right mono">${fmt(x[3],1)}</td></tr>`).join('')}
+function renderErrorDetail(i){currentError=i;document.querySelectorAll('#errors-table tr').forEach(el=>el.classList.toggle('focused',+el.dataset.err===i));let r=DATA.errors[i],delta=r[1]-r[2];$('error-detail-heading').textContent=`${r[0]} · Bayesian · Final test`;$('error-detail').innerHTML=`<div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><div class="overline">Recorded count</div><div class="number" style="font-size:26px">${fmt(r[1],0)}</div></div><div class="kpi emphasis"><div class="overline">Forecast</div><div class="number" style="font-size:26px">${fmt(r[2],1)}</div></div></div><div class="score-pair"><span>Signed error (actual − forecast)</span><strong class="${delta<0?'bad':'good'}">${delta>0?'+':''}${fmt(delta,2)}</strong></div><div class="score-pair"><span>Absolute error</span><strong>${fmt(Math.abs(delta),2)}</strong></div><div class="score-pair"><span>80% interval</span><strong class="mono">[${fmt(r[3],1)}, ${fmt(r[4],1)}]</strong></div><div class="score-pair"><span>95% interval</span><strong class="mono">[${fmt(r[5],1)}, ${fmt(r[6],1)}]</strong></div><h3 style="margin:20px 0 7px">Inputs used & source hours</h3><div class="table-wrap" style="max-height:380px;overflow:auto"><table class="data-table"><thead><tr><th>Feature</th><th>Value</th><th>Source</th><th>Missing / replacement</th></tr></thead><tbody>${OBS_KEYS.map((key,j)=>`<tr><td>${OBS_NAMES[j]}</td><td class="mono">${valText(r[7][j])}</td><td class="small">${sourceFor(key,r[0])}</td><td>No / —</td></tr>`).join('')}</tbody></table></div><div class="graph-note">All historical sources shown are completed before this target hour. Saved records show no missing inputs among these ten cases.</div>`}
+function boot(){document.querySelectorAll('.nav-btn').forEach(el=>el.onclick=()=>setScreen(el.dataset.view));document.querySelectorAll('.tab').forEach(el=>el.onclick=()=>setTab(el.dataset.tab));initOverview();initForecast();initCompare();initInspect();}document.addEventListener('DOMContentLoaded',boot);
+</script></body></html>
