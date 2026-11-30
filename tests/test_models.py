@@ -54,6 +54,17 @@ def test_bayesian_collinear_features_have_symmetric_positive_covariance():
     assert_allclose(variances["total_variance"], 2 + variances["coefficient_variance"])
 
 
+def test_bayesian_weak_prior_variance_matches_rank_one_calculation():
+    # With three identical design columns, (1,1,1) has precision eigenvalue
+    # alpha + 3*n/noise. Its squared length is 3, giving this exact variance.
+    alpha, noise, n = 1e-9, 2, 50
+    model = BayesianLinearRegression(alpha, noise).fit(np.ones((n, 2)), np.arange(n))
+    expected = 3 / (alpha + 3 * n / noise)
+    result = model.predictive_variance([[1, 1], [1, 1]])
+    assert_allclose(result["coefficient_variance"], expected, rtol=1e-10, atol=1e-12)
+    assert_allclose(result["total_variance"], noise + expected, rtol=1e-10, atol=1e-12)
+
+
 def test_bayesian_returns_negative_raw_mean_without_clipping():
     model = BayesianLinearRegression(alpha=1, noise_variance=1).fit([[0], [1]], [2, 4])
     assert model.predict([[-10]])[0] < 0

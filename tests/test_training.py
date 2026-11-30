@@ -1,5 +1,6 @@
 """Exercise fitting, validation selection and persisted prediction as one workflow."""
 
+import json
 import shutil
 
 import numpy as np
@@ -67,21 +68,29 @@ def assert_same_learned_state(first, second):
             np.testing.assert_array_equal(left.intercept_, right.intercept_)
 
 
-def test_saved_models_reproduce_forecasts_and_selected_settings(trained_run):
+@pytest.mark.parametrize("line_ending", ["\n", "\r\n"], ids=["LF", "CRLF"])
+def test_saved_models_reproduce_forecasts_across_text_line_endings(trained_run, tmp_path, line_ending):
     path, output, original = trained_run
-    restored = load_bundle(output)
+    checkout = tmp_path / "checkout"
+    shutil.copytree(output, checkout)
+    for text_path in [*checkout.glob("*.csv"), checkout / "config.json"]:
+        contents = text_path.read_text(encoding="utf-8")
+        text_path.write_text(contents, encoding="utf-8", newline=line_ending)
+        if text_path.suffix == ".csv":
+            pd.testing.assert_frame_equal(pd.read_csv(output / text_path.name), pd.read_csv(text_path))
+    restored = load_bundle(checkout)
+    assert json.loads((output / "config.json").read_text(encoding="utf-8")) == restored.config
     assert_same_learned_state(original, restored)
     observations = read_and_audit(path).observations
     targets = split_periods(observations)["validation"].index
     features = build_features(observations, targets)
-    stored = pd.read_csv(output / "validation_predictions.csv", parse_dates=["timestamp"])
+    stored = pd.read_csv(checkout / "validation_predictions.csv", parse_dates=["timestamp"])
     for name in MODEL_ORDER:
         before = original.predict(features, name)
         after = restored.predict(features, name)
         pd.testing.assert_frame_equal(before, after, rtol=1e-10, atol=1e-8)
         saved = stored.loc[stored["model"].eq(name)].set_index("timestamp")
-        np.testing.assert_allclose(saved["raw_mean"], after["raw_mean"], rtol=1e-10, atol=1e-8)
-        np.testing.assert_allclose(saved["point_forecast"], after["point_forecast"], rtol=1e-10, atol=1e-8)
+        np.testing.assert_allclose(saved[after.columns], after, rtol=1e-10, atol=1e-8)
 
 
 def test_target_and_future_records_cannot_change_current_forecast(trained_run):
@@ -166,18 +175,12 @@ def test_single_hour_provenance_uses_saved_medians_for_unavailable_history(train
         assert row.value == row.replacement
 
 
-def test_existing_artifacts_are_not_overwritten_and_tampering_is_detected(trained_run, tmp_path):
+def test_existing_artifacts_are_not_overwritten(trained_run):
     path, output, _ = trained_run
     config_before = (output / "config.json").read_bytes()
     with pytest.raises(FileExistsError, match="not empty"):
         train_and_save(path, output)
     assert (output / "config.json").read_bytes() == config_before
-    damaged = tmp_path / "damaged"
-    shutil.copytree(output, damaged)
-    with (damaged / "validation_results.csv").open("a", encoding="utf-8") as stream:
-        stream.write("tampered\n")
-    with pytest.raises(ValueError, match="checksum mismatch"):
-        load_bundle(damaged)
 
 
 def test_selection_exact_ties_use_lower_alpha_then_agreed_model_priority():

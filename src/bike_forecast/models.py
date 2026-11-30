@@ -2,7 +2,7 @@
 
 import numpy as np
 import pandas as pd
-from scipy.linalg import cho_factor, cho_solve
+from scipy.linalg import cho_factor, cho_solve, solve_triangular
 from sklearn.exceptions import NotFittedError
 
 
@@ -85,6 +85,7 @@ class BayesianLinearRegression:
         identity = np.eye(design.shape[1])
         precision = self.alpha * identity + design.T @ design / self.noise_variance
         factor = cho_factor(precision, lower=True)
+        self.precision_cholesky_ = np.tril(factor[0])
         self.posterior_mean_ = cho_solve(factor, design.T @ values / self.noise_variance)
         covariance = cho_solve(factor, identity)
         self.posterior_covariance_ = (covariance + covariance.T) / 2
@@ -105,9 +106,10 @@ class BayesianLinearRegression:
 
     def predictive_variance(self, X):
         design = self._design(X)
-        coefficient = np.einsum("ij,jk,ik->i", design, self.posterior_covariance_, design)
-        # The covariance is positive definite; remove negative roundoff only.
-        coefficient = np.maximum(coefficient, 0.0)
+        # ||L^-1 phi||^2 equals phi.T @ S @ phi without cancelling large entries
+        # of S when a weak prior accompanies redundant one-hot columns.
+        projected = solve_triangular(self.precision_cholesky_, design.T, lower=True)
+        coefficient = np.sum(projected**2, axis=0)
         noise = np.full(len(design), self.noise_variance)
         return {
             "noise_variance": noise,

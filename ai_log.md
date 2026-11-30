@@ -1,5 +1,9 @@
 # AI development log — Phase 1
 
+Records 1–7 describe the original implementation and its then-current checks.
+Records 8 onward document the 2026-11-30 corrections; these supersede the original
+artifact-checksum design, alpha grids and release-candidate environment.
+
 Date: 2026-11-29 (Asia/Jerusalem). Assistant: Codex. These are genuine records from
 this development session, including explicit coordinator-to-subagent tasks. Prompt
 and response excerpts are shortened from those exchanges, not invented user chats.
@@ -174,3 +178,129 @@ adding documentation. No source document was altered.
 
 The available Python 3.15 runtime is a release candidate; stable 3.15 and other
 platforms have not been checked. Phase 2 and UI work require further approval.
+
+## 8. Review correction — PR #1 artifact loading and stable Python
+
+**Date:** 2026-11-30. **Task:** Fix the user's Phase 1 review requests and PR #1.
+
+**Prompt (user excerpt):** “Completely remove the unnecessary artifact checksum
+mechanism ... Replace Python 3.15.0rc2 with a compatible, stable Python 3.15 release.”
+
+**Evidence:** The [PR #1 finding](https://github.com/yedidea/Bike-Rental-Forecast-Dashboard/pull/1#discussion_r4733850478)
+reported that committed LF CSV files did not match hashes calculated on CRLF files.
+The original checksum proposal therefore rejected valid unmodified checkouts.
+
+**Response excerpt:** “PR #1 confirms the loading failure: Git converted CSV line
+endings, so byte-level checksums rejected otherwise valid artifacts.”
+
+**Decision/correction:** Remove artifact manifests, hash generation/helper,
+load-time hash checks, dataset hash field and the artifact-tampering test. Preserve
+schema/feature-order validation, source-download verification, package lock hashes,
+overwrite protection, saved-model loading and numerical prediction consistency.
+Replace the removed test with LF/CRLF parsing and prediction parity for every model
+and available variance column. Do not replace checksums with another artifact gate.
+
+An updated local uv 0.13.10 catalog supplied stable CPython 3.15.2. Created fresh
+environments and replaced the project's `.venv`; the previous release-candidate
+environment was retained only in ignored scratch storage. Updated `.python-version`,
+Python requirement, dependency lock and instructions. Re-resolving on 3.15.2 required
+no dependency-version changes.
+
+**References:** `prediction.py`, `training.py`, `tests/test_training.py`,
+`.python-version`, `pyproject.toml`, `requirements.txt`, README.
+
+**Verification:** Runtime reports 3.15.2 with release level `final`; `uv pip check`
+reports all 17 installed packages compatible. The stable full suite passed **92
+tests with warnings treated as errors**. Both LF and CRLF model/result tests pass.
+
+## 9. Implementation/checking — observation identity, not row identifiers
+
+**Task:** Repair the definition of equivalent duplicate observations.
+
+**Prompt (coordinator excerpt):** “duplicate equivalence should compare meaningful
+observation fields, excluding instant or other row identifiers, retaining one
+identical observation and excluding conflicting observations.”
+
+**Response excerpt:** “New identifier regression reproduced old bug (1 failed,
+26 passed), then fix gives 27 passed.”
+
+**Decision/correction:** Use the explicit 14-field UCI observation schema, comparing
+the fields present in the input. Parsed date/hour define the timestamp group.
+`instant` and extra import metadata remain in retained rows but do not create
+conflicts. All conflicting observations at a timestamp are still excluded.
+
+**References:** `data.py`, `tests/test_data.py`, regenerated `data_audit.csv`.
+
+**Verification:** The added regression fails against the old full-row comparison.
+Corrected data tests pass (27), and combined data/feature tests pass (35). Conflicts
+are parametrized over all 14 meaningful fields, including calendar, weather,
+components and count. Three-row groups and period/full audit totals reconcile.
+The original dataset still has 17,379 retained observations and no exclusions.
+
+## 10. Design/checking — bounded alpha extension and stable numerics
+
+**Task:** Extend the grids without test selection or unnecessary search machinery.
+
+**Prompt (user excerpt):** “Extend the logarithmic search ranges downward ... Choose
+settings using Validation MAE only ... Keep the search simple, bounded, and reproducible.”
+
+**Response excerpts:** “The attempted 1e-6 failed the existing 50,000-iteration
+limit” and “Descending cyclic warm starts converged for every Lasso penalty through
+1e-5 ... at most 262 iterations.”
+
+**Decisions and actual corrections:**
+
+- Initially proposed three additional decades for each model. A full-data Lasso
+  alpha=1e-6 trial failed the convergence cap. Restricted the final extension to
+  two decades per regression: 33 total candidates including the baseline. This
+  is a fixed bound, not an automated search-until-improvement loop.
+- The valid 336-row fixture still failed at alpha=1e-5 from a cold start, including
+  a trial 100,000-iteration cap (7 setup errors / 6 passes in the integration suite).
+  Independent seeded random-coordinate fitting also failed at 1e-5. Descending
+  warm starts converged all fixture penalties in at most 262 iterations. Kept
+  cyclic selection, the original 50,000 cap, tolerance 1e-5 and warnings-as-errors.
+  Each fit is a deep copy of its predecessor, so saved candidates cannot mutate.
+  All starts and fits use Training only; validation chooses among them afterward.
+- Small Bayesian priors amplified cancellation in dense covariance multiplication.
+  An independent rank-one test at alpha=1e-9 failed before the fix: calculated
+  coefficient variance 0.039999961853 versus exact 0.03999999999947. Use the saved
+  precision Cholesky factor and a triangular solve for the equivalent squared
+  norm. Keep the required posterior covariance, mean and intercept prior intact.
+
+**References:** `training.py`, `models.py`, `tests/test_models.py`, `docs/phase1.md`,
+regenerated model files and validation results.
+
+**Verification:** Corrected numerical suite: 29 passes with warnings as errors.
+Stable full suite: **92 passed in 5.94 seconds**. All 33 candidates converged on the
+original 11,539 Training / 2,208 Validation hours. Selected alphas: Ridge 1e-4,
+Lasso/Poisson 1e-5, Bayesian 1e-8. Bayesian remains the frozen default, validation
+MAE 50.228288913425274. The largest MAE reduction from the previous submission is
+0.020796456 rentals/hour for Poisson: no practically meaningful improvement.
+The expanded minima still win, and no claim of global optimality is made.
+
+Two full-data runs reproduced the same selections and scores; the second updated
+the timing definition in configuration. All 11,040 final saved validation rows,
+including distribution parameters, match reloaded models. Three individual
+validation forecasts per model match batch predictions. The lecturer's exact
+input-history example also matches. No final-test scores were calculated.
+
+Independent read-only source review found no blocker against the PDF/plan. It
+confirmed the need to describe Lasso timing as the current warm-started fit only,
+excluding predecessor fits and copying; configuration and documentation now do so.
+
+## 11. Final verification — fresh Git checkout
+
+**Task:** Verify the actual versioned models and results after Git line-ending
+normalization, with a clean Python environment and no inherited package paths.
+
+**Prompt (user excerpt):** “Verify saved-model loading and prediction consistency
+from a fresh checkout ... Verify training/validation separation and absence of
+future-data leakage.”
+
+**Decision:** Make a local commit on the existing Phase 1 branch and clone that
+revision with `core.autocrlf=false`. Install the hash-locked dependencies and package,
+download the original source, run all tests, compare every supplied validation
+forecast to loaded-model predictions, and regenerate into a separate directory.
+The PR is not merged or pushed as part of this work.
+
+Executed fresh-clone outcomes will be appended after the check finishes.

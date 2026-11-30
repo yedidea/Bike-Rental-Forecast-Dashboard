@@ -1,6 +1,7 @@
 """Fit on Training, select on Validation, and save the frozen Phase 1 models."""
 
 import argparse
+from copy import deepcopy
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -19,15 +20,16 @@ from .data import PERIODS, read_and_audit, split_periods
 from .evaluation import mean_absolute_error
 from .features import HISTORICAL_FEATURES, build_features
 from .models import BayesianLinearRegression, SeasonalBaseline, estimate_noise_variance
-from .prediction import MODEL_ORDER, ForecastBundle, file_sha256, predict_model
+from .prediction import MODEL_ORDER, ForecastBundle, predict_model
 from .preprocessing import FeaturePreprocessor
 
 
 ALPHA_GRIDS = {
-    "ridge": (0.01, 0.1, 1.0, 10.0, 100.0, 1000.0),
-    "lasso": (0.001, 0.01, 0.1, 1.0, 10.0, 100.0),
-    "poisson": (0.001, 0.01, 0.1, 1.0, 10.0),
-    "bayesian": (1e-6, 1e-5, 1e-4, 0.001, 0.01, 0.1, 1.0),
+    "ridge": (1e-4, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0),
+    # Descending penalties let each Lasso fit start from the preceding solution.
+    "lasso": (100.0, 10.0, 1.0, 0.1, 0.01, 0.001, 1e-4, 1e-5),
+    "poisson": (1e-5, 1e-4, 0.001, 0.01, 0.1, 1.0, 10.0),
+    "bayesian": (1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 0.001, 0.01, 0.1, 1.0),
 }
 NONZERO_TOLERANCE = 1e-8
 
@@ -57,7 +59,7 @@ def _make_model(name, alpha, noise_variance):
     if name == "ridge":
         return Ridge(alpha=alpha, solver="cholesky")
     if name == "lasso":
-        return Lasso(alpha=alpha, max_iter=50_000, tol=1e-5, selection="cyclic")
+        return Lasso(alpha=alpha, max_iter=50_000, tol=1e-5, selection="cyclic", warm_start=True)
     if name == "poisson":
         return PoissonRegressor(alpha=alpha, max_iter=5_000, tol=1e-8)
     if name == "bayesian":
@@ -95,11 +97,17 @@ def train_and_save(data_path, output_directory) -> ForecastBundle:
         noise_estimation_seconds = perf_counter() - noise_start
         for name in MODEL_ORDER:
             print(f"Fitting {name} on {len(y_train)} training hours...", flush=True)
+            previous_model = None
             for alpha in (None,) if name == "seasonal_baseline" else ALPHA_GRIDS[name]:
-                model = SeasonalBaseline() if alpha is None else _make_model(name, alpha, noise_variance)
+                if name == "lasso" and previous_model is not None:
+                    # Keep each fitted candidate independent for selection and persistence.
+                    model = deepcopy(previous_model).set_params(alpha=alpha)
+                else:
+                    model = SeasonalBaseline() if alpha is None else _make_model(name, alpha, noise_variance)
                 fit_start = perf_counter()
                 model.fit(train_features if alpha is None else x_train, y_train)
                 fit_seconds = perf_counter() - fit_start
+                previous_model = model
                 predictions = predict_model(name, model, validation_features, x_validation)
                 # The outcome joins only after the forecast has been computed.
                 mae = mean_absolute_error(periods["validation"]["cnt"], predictions["point_forecast"])
@@ -145,7 +153,7 @@ def train_and_save(data_path, output_directory) -> ForecastBundle:
         "schema_version": 1,
         "phase": 1,
         "frozen": True,
-        "dataset": {"file": Path(data_path).name, "sha256": file_sha256(data_path)},
+        "dataset": {"file": Path(data_path).name},
         "periods": {name: {"start_inclusive": start, "end_exclusive": end}
                     for name, (start, end) in PERIODS.items()},
         "observed_counts": {name: len(frame) for name, frame in periods.items()},
@@ -180,12 +188,12 @@ def train_and_save(data_path, output_directory) -> ForecastBundle:
         "bayesian_noise_estimation": "training OLS RSS/(n-rank), floor 1e-8; intercept in design",
         "bayesian_prior": "zero mean Gaussian, precision alpha on every coefficient including intercept",
         "solver_settings": {"ridge": {"solver": "cholesky"},
-                            "lasso": {"max_iter": 50000, "tol": 1e-5, "selection": "cyclic"},
+                            "lasso": {"max_iter": 50000, "tol": 1e-5, "selection": "cyclic", "warm_start": True},
                             "poisson": {"max_iter": 5000, "tol": 1e-8}},
         "coefficient_nonzero_tolerance": NONZERO_TOLERANCE,
         "prediction_tolerance": {"rtol": 1e-10, "atol": 1e-8},
         "timing": {
-            "definition": "perf_counter around each estimator.fit, one numerical thread; excludes preprocessing and selection",
+            "definition": "perf_counter around each estimator.fit, one numerical thread; excludes preprocessing, selection and copying; Lasso uses the preceding training-only fit as its warm start and excludes that predecessor's fit time",
             "shared_preprocessing_seconds": preprocessing_seconds,
             "bayesian_noise_estimation_seconds": noise_estimation_seconds,
         },
@@ -215,10 +223,6 @@ def train_and_save(data_path, output_directory) -> ForecastBundle:
     coefficients = pd.DataFrame(lasso_coefficients)
     coefficients["selected"] = coefficients["alpha"].eq(selected_settings["lasso"]["alpha"])
     coefficients.to_csv(output / "lasso_coefficients.csv", index=False)
-    config["artifact_sha256"] = {
-        str(path.relative_to(output)).replace("\\", "/"): file_sha256(path)
-        for path in sorted(output.rglob("*")) if path.is_file()
-    }
     (output / "config.json").write_text(json.dumps(config, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return bundle
 

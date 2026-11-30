@@ -12,23 +12,26 @@ See [Phase 1 decisions, results and requirements](docs/phase1.md),
 
 ## Install and run
 
-Verified on Windows x64 with **CPython 3.15.0rc2**, the Python 3.15 release candidate
-supplied by this machine's uv catalog. Stable Python 3.15 and other operating systems
-have not been verified. Exact direct dependencies are in `pyproject.toml`; all
+The supported runtime is stable **CPython 3.15.2** on Windows x64. Exact direct
+dependencies are in `pyproject.toml`; all
 application/test dependencies and hashes are locked in `requirements.txt`. The build
 backend is pinned separately in `pyproject.toml`. No UI dependencies are installed.
 
-From the repository root, with [uv](https://docs.astral.sh/uv/) installed, run these
+From the repository root, with [uv](https://docs.astral.sh/uv/) 0.13.10 or newer, run these
 PowerShell commands (activation is unnecessary):
 
 ```powershell
-uv python install 3.15.0rc2
-uv venv --python 3.15.0rc2 .venv
+uv python install 3.15.2
+uv venv --python 3.15.2 .venv
 uv pip install --python .venv/Scripts/python.exe --require-hashes -r requirements.txt
 uv pip install --python .venv/Scripts/python.exe --no-deps -e .
 .venv/Scripts/python.exe -m bike_forecast.download
 .venv/Scripts/python.exe -m pytest -q
 ```
+
+If an older uv catalog offers only Python release candidates, update uv first
+with `uv self update`. Python 3.15.2 is a
+[stable maintenance release](https://www.python.org/downloads/release/python-3152/).
 
 The supplied fitted models and results are in `artifacts/phase1/`. Regenerate them
 in a new directory:
@@ -97,9 +100,9 @@ database or runtime AI call.
 | Path in `artifacts/phase1/` | Meaning |
 |---|---|
 | `models/*.joblib` | Five selected models and one shared preprocessor |
-| `config.json` | Periods, dataset hash, feature order, transformations, grids, settings, references, environment and frozen default |
+| `config.json` | Periods, source filename, feature order, transformations, grids, settings, references, environment and frozen default |
 | `data_audit.csv` | Counts/findings by scope and exclusion reason |
-| `validation_results.csv` | All 25 candidates, settings, MAE, sample counts, fit time and selection flags |
+| `validation_results.csv` | All 33 candidates, settings, MAE, sample counts, fit time and selection flags |
 | `validation_predictions.csv` | Selected models' per-hour raw/scored forecasts, actual counts, errors and distribution parameters on Validation only |
 | `lasso_coefficients.csv` | Named coefficients/intercept for every Lasso penalty |
 
@@ -126,5 +129,7 @@ print(inputs)    # Seven historical values, source times, flags and replacements
 Prediction uses known target calendar fields and completed earlier observations.
 The target count is attached only by separate validation/evaluation code.
 Single-hour and batch forecasts agree within `rtol=1e-10, atol=1e-8` in the tested
-environment. Loading verifies companion artifact hashes against `config.json`;
-these detect inconsistencies, not authentication of untrusted model files.
+environment. Loading checks the configuration schema and saved feature ordering.
+Models and results load with either LF or CRLF text line endings; generated artifacts
+have no checksum manifest or checksum gate. Source-download verification and locked
+package hashes apply only to acquired inputs/dependencies, not generated artifacts.

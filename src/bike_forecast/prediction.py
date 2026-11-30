@@ -1,7 +1,6 @@
 """Apply fitted models without accepting outcomes or updating learned state."""
 
 from dataclasses import dataclass
-import hashlib
 import json
 from pathlib import Path
 
@@ -62,19 +61,12 @@ class ForecastBundle:
         )
 
 
-def file_sha256(path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
 def load_bundle(directory) -> ForecastBundle:
     """Load only trusted project artifacts: joblib can execute code when loading."""
     directory = Path(directory)
     config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
     if config["schema_version"] != 1 or config["phase"] != 1:
         raise ValueError("Unsupported artifact configuration.")
-    for relative, expected in config["artifact_sha256"].items():
-        if file_sha256(directory / relative) != expected:
-            raise ValueError(f"Saved artifact checksum mismatch: {relative}")
     preprocessor = joblib.load(directory / config["preprocessor_reference"])
     models = {
         name: joblib.load(directory / reference)

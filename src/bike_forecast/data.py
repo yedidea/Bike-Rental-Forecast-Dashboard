@@ -16,6 +16,12 @@ PERIODS = {
 REQUIRED_COLUMNS = {
     "dteday", "hr", "cnt", "holiday", "workingday", "temp", "hum", "windspeed"
 }
+# UCI hour.csv observation schema; dteday/hr form the timestamp key. The source
+# row identifier instant and any extra import metadata do not define an observation.
+OBSERVATION_COLUMNS = (
+    "season", "yr", "mnth", "holiday", "weekday", "workingday",
+    "weathersit", "temp", "atemp", "hum", "windspeed", "casual", "registered", "cnt",
+)
 
 
 @dataclass
@@ -37,6 +43,8 @@ def read_and_audit(path: str | Path) -> AuditResult:
 
     Conflicts are checked before filtering targets: a valid row cannot silently
     win against a conflicting invalid row at the same timestamp.
+    Equivalence compares the UCI observation fields present in the source;
+    identifiers and extra metadata are preserved but do not create conflicts.
     """
     source = pd.read_csv(path)
     missing_columns = REQUIRED_COLUMNS.difference(source.columns)
@@ -62,11 +70,12 @@ def read_and_audit(path: str | Path) -> AuditResult:
     reasons.loc[timestamps.isna()] = "invalid_timestamp"
     duplicate_groups = 0
     conflict_groups = 0
+    observation_columns = [column for column in OBSERVATION_COLUMNS if column in source.columns]
     for _, indices in timestamps.dropna().groupby(timestamps.dropna(), sort=False).groups.items():
         if len(indices) < 2:
             continue
         duplicate_groups += 1
-        if len(source.loc[indices].drop_duplicates()) == 1:
+        if len(source.loc[indices, observation_columns].drop_duplicates()) == 1:
             reasons.loc[indices[1:]] = "identical_duplicate"
         else:
             conflict_groups += 1
@@ -88,7 +97,8 @@ def read_and_audit(path: str | Path) -> AuditResult:
     record("full", "source_rows", len(source))
     record("full", "source_timestamps_ordered", timestamps.dropna().is_monotonic_increasing,
            "1 means nondecreasing; retained observations are sorted chronologically")
-    record("full", "duplicate_timestamp_groups", duplicate_groups)
+    record("full", "duplicate_timestamp_groups", duplicate_groups,
+           "Compared UCI observation fields: " + ", ".join(observation_columns))
     record("full", "conflicting_timestamp_groups", conflict_groups)
     record("full", "invalid_target_rows", (~valid_counts).sum(),
            "Finding includes rows excluded first for timestamp/duplicate reasons")

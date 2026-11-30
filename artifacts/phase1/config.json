@@ -3,8 +3,7 @@
   "phase": 1,
   "frozen": true,
   "dataset": {
-    "file": "hour.csv",
-    "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f"
+    "file": "hour.csv"
   },
   "periods": {
     "training": {
@@ -37,6 +36,8 @@
   "selection_metric": "validation MAE on unrounded, zero-clipped linear point forecasts",
   "candidate_grids": {
     "ridge": [
+      0.0001,
+      0.001,
       0.01,
       0.1,
       1.0,
@@ -45,14 +46,18 @@
       1000.0
     ],
     "lasso": [
-      0.001,
-      0.01,
-      0.1,
-      1.0,
+      100.0,
       10.0,
-      100.0
+      1.0,
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05
     ],
     "poisson": [
+      1e-05,
+      0.0001,
       0.001,
       0.01,
       0.1,
@@ -60,6 +65,8 @@
       10.0
     ],
     "bayesian": [
+      1e-08,
+      1e-07,
       1e-06,
       1e-05,
       0.0001,
@@ -73,27 +80,27 @@
     "seasonal_baseline": {
       "alpha": null,
       "validation_mae": 123.8847056235566,
-      "fit_seconds": 0.0018866999889723957
+      "fit_seconds": 0.0015930999943520874
     },
     "ridge": {
-      "alpha": 0.01,
-      "validation_mae": 50.2283690481513,
-      "fit_seconds": 0.004485400015255436
+      "alpha": 0.0001,
+      "validation_mae": 50.22828952710966,
+      "fit_seconds": 0.004447099985554814
     },
     "lasso": {
-      "alpha": 0.001,
-      "validation_mae": 50.23132022810772,
-      "fit_seconds": 0.04933450001408346
+      "alpha": 1e-05,
+      "validation_mae": 50.228319037919036,
+      "fit_seconds": 0.02737880000495352
     },
     "poisson": {
-      "alpha": 0.001,
-      "validation_mae": 83.98157220550473,
-      "fit_seconds": 0.15786770000704564
+      "alpha": 1e-05,
+      "validation_mae": 83.96077574997958,
+      "fit_seconds": 0.10240799997700378
     },
     "bayesian": {
-      "alpha": 1e-06,
-      "validation_mae": 50.22830768198532,
-      "fit_seconds": 0.002899700019042939,
+      "alpha": 1e-08,
+      "validation_mae": 50.228288913425274,
+      "fit_seconds": 0.0029445999825838953,
       "noise_variance": 2359.9610447020673
     }
   },
@@ -286,7 +293,8 @@
     "lasso": {
       "max_iter": 50000,
       "tol": 1e-05,
-      "selection": "cyclic"
+      "selection": "cyclic",
+      "warm_start": true
     },
     "poisson": {
       "max_iter": 5000,
@@ -299,29 +307,17 @@
     "atol": 1e-08
   },
   "timing": {
-    "definition": "perf_counter around each estimator.fit, one numerical thread; excludes preprocessing and selection",
-    "shared_preprocessing_seconds": 0.03810810000868514,
-    "bayesian_noise_estimation_seconds": 0.013441999995848164
+    "definition": "perf_counter around each estimator.fit, one numerical thread; excludes preprocessing, selection and copying; Lasso uses the preceding training-only fit as its warm start and excludes that predecessor's fit time",
+    "shared_preprocessing_seconds": 0.0366607999894768,
+    "bayesian_noise_estimation_seconds": 0.013266900001326576
   },
   "environment": {
-    "python": "3.15.0rc2",
+    "python": "3.15.2",
     "numpy": "2.5.5",
     "pandas": "3.1.1",
     "scipy": "1.18.1",
     "scikit-learn": "1.9.1",
     "joblib": "1.6.0",
     "threadpoolctl": "3.8.0"
-  },
-  "artifact_sha256": {
-    "data_audit.csv": "84061030591b60da080fcd47ab4b9cd6810cce812bb1cd6f36642808476d1d74",
-    "lasso_coefficients.csv": "46a2bd58dcdcc81c009eac9db8a326a6b3e51a36126a5a56f9432c91f655d9b4",
-    "models/bayesian.joblib": "4f326376e7bd85fee7437b0ebe03c33196980ec5de8cfffbe6b8372561524f99",
-    "models/lasso.joblib": "598aa43587c3a4b3db991595ff6e1e71483b46fc3afd153b1d54e935f151dfbb",
-    "models/poisson.joblib": "8234ff21930bb0ba5b4764063c4ee3aad23e07a6f6174a85e07922ac143187a3",
-    "models/preprocessor.joblib": "1c358a8d2d267fe43097845cd98c2be49f7195120305f99c866e4711d5510ca8",
-    "models/ridge.joblib": "dce59879e4d241c5d9b9f8327d4fed066f01155b51c27406b429c0f75ae1ea67",
-    "models/seasonal_baseline.joblib": "d906d02ac06806541d813ff2a77006422334dbe4851f911ad7807f2e8f9a733f",
-    "validation_predictions.csv": "a2c20b17e87c17d9bcbe04324d2a49d2a29ca09a026d1e4621ff55af5f4acc8f",
-    "validation_results.csv": "d8ceb6a3cc8e7caf09f55bc4943c6b961821f84e9372f3191c0876d3abd45422"
   }
 }

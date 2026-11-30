@@ -88,6 +88,54 @@ def test_conflict_does_not_silently_choose_valid_target(tmp_path):
     assert metric(result.audit, "missing_hours") == 1
 
 
+def test_duplicate_observations_ignore_row_identifiers(tmp_path):
+    rows = [
+        source_row("2012-05-01", instant=1, row_id="original", index=10),
+        source_row("2012-05-01", instant=2, row_id="copy", index=11),
+        source_row("2012-05-01 01:00", 0, instant=3, row_id="next", index=12),
+    ]
+    result = read_and_audit(write_source(tmp_path, rows))
+    assert result.observations["cnt"].tolist() == [5, 0]
+    assert result.observations["instant"].tolist() == [1, 3]
+    assert result.observations.iloc[0]["row_id"] == "original"
+    assert metric(result.audit, "duplicate_timestamp_groups") == 1
+    assert metric(result.audit, "conflicting_timestamp_groups") == 0
+    assert metric(result.audit, "excluded_identical_duplicate_rows") == 1
+    assert metric(result.audit, "excluded_conflicting_duplicate_rows") == 0
+    for scope in ("full", "validation"):
+        assert metric(result.audit, "source_rows", scope) == (
+            metric(result.audit, "observed_hours", scope)
+            + metric(result.audit, "excluded_rows", scope)
+        )
+
+
+@pytest.mark.parametrize("field, first, second", [
+    ("cnt", 5, 6), ("temp", 0.4, 0.5), ("hum", 0.5, 0.6),
+    ("windspeed", 0.2, 0.3), ("holiday", 0, 1), ("workingday", 1, 0),
+    ("season", 2, 3), ("yr", 1, 0), ("mnth", 5, 6), ("weekday", 2, 3),
+    ("weathersit", 1, 2), ("atemp", 0.4, 0.5),
+    ("casual", 2, 3), ("registered", 3, 2),
+])
+def test_meaningful_observation_conflicts_exclude_entire_timestamp(tmp_path, field, first, second):
+    rows = [
+        source_row("2012-05-01", instant=1, **{field: first}),
+        source_row("2012-05-01", instant=2, **{field: second}),
+        source_row("2012-05-01", instant=3, **{field: first}),
+        source_row("2012-05-01 01:00", 0, instant=4, **{field: first}),
+    ]
+    result = read_and_audit(write_source(tmp_path, rows))
+    assert result.observations.index.tolist() == [pd.Timestamp("2012-05-01 01:00")]
+    assert metric(result.audit, "conflicting_timestamp_groups") == 1
+    assert metric(result.audit, "excluded_conflicting_duplicate_rows") == 3
+    assert metric(result.audit, "excluded_identical_duplicate_rows") == 0
+    assert metric(result.audit, "missing_hours") == 1
+    for scope in ("full", "validation"):
+        assert metric(result.audit, "source_rows", scope) == (
+            metric(result.audit, "observed_hours", scope)
+            + metric(result.audit, "excluded_rows", scope)
+        )
+
+
 @pytest.mark.parametrize("hour", [-1, 0.5, 24, np.inf, "bad"])
 def test_invalid_hours_are_excluded_instead_of_normalized(tmp_path, hour):
     result = read_and_audit(write_source(tmp_path, [source_row("2011-01-01", hr=hour)]))

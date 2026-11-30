@@ -1,7 +1,7 @@
 scope,metric,count,detail
 full,source_rows,17379,
 full,source_timestamps_ordered,1,1 means nondecreasing; retained observations are sorted chronologically
-full,duplicate_timestamp_groups,0,
+full,duplicate_timestamp_groups,0,"Compared UCI observation fields: season, yr, mnth, holiday, weekday, workingday, weathersit, temp, atemp, hum, windspeed, casual, registered, cnt"
 full,conflicting_timestamp_groups,0,
 full,invalid_target_rows,0,Finding includes rows excluded first for timestamp/duplicate reasons
 full,excluded_invalid_timestamp_rows,0,CSV line numbers: 
