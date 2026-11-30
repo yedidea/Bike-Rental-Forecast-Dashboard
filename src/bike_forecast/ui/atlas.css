@@ -29,7 +29,7 @@ html,body,[data-testid="stApp"] {font-family:Inter,"Segoe UI",sans-serif;color:#
 .sub {font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:10px;}
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] > [data-testid="stHeading"]),.st-key-forecast_controls {border:1px solid var(--border)!important;border-radius:6px!important;background:var(--card);padding:24px!important;margin:8px 0 12px;box-shadow:0 4px 18px rgba(60,43,40,.035);}
 h2,h3,[data-testid="stHeading"] h3 {font-family:Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.25px;color:#322c37;}
-[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p {color:var(--muted)!important;opacity:1;font-size:13px;line-height:1.6;}
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p {color:var(--muted)!important;opacity:1!important;font-size:13px;line-height:1.6;}
 [data-testid="stButton"] button,[data-testid="stDownloadButton"] button {border-radius:4px;min-height:42px;font-weight:650;border-color:var(--border);}
 [data-testid="stButton"] button:focus-visible,[data-testid="stDownloadButton"] button:focus-visible {outline:3px solid var(--rust);outline-offset:3px;}
 [data-testid="stTabs"] button[aria-selected="true"] {color:var(--purple);font-weight:700;}

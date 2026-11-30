@@ -76,11 +76,11 @@ def show_chart(fig, key, height=300):
     fig.update_layout(
         height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font={"family": "Segoe UI, sans-serif", "color": "#61535d", "size": 12},
-        colorway=[RUST, PURPLE], margin={"l": 12, "r": 16, "t": 35, "b": 15},
+        colorway=[RUST, PURPLE], margin={"l": 65, "r": 16, "t": 40, "b": 55},
         legend={"orientation": "h", "y": 1.12, "x": 0},
     )
-    fig.update_xaxes(gridcolor="#e5dcd5", zerolinecolor="#ae9e94")
-    fig.update_yaxes(gridcolor="#e5dcd5", zerolinecolor="#ae9e94")
+    fig.update_xaxes(gridcolor="#e5dcd5", zerolinecolor="#ae9e94", automargin=True, title_standoff=12)
+    fig.update_yaxes(gridcolor="#e5dcd5", zerolinecolor="#ae9e94", automargin=True, title_standoff=12)
     st.plotly_chart(fig, key=key, width="stretch", theme=None,
                     config={"displaylogo": False, "responsive": True})
 
