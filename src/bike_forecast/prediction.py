@@ -10,6 +10,7 @@ import pandas as pd
 
 from .features import build_features, input_details
 from .preprocessing import FeaturePreprocessor
+from .uncertainty import prediction_intervals
 
 
 MODEL_ORDER = ("seasonal_baseline", "ridge", "lasso", "poisson", "bayesian")
@@ -37,7 +38,7 @@ def predict_model(name, model, raw_features, transformed=None) -> pd.DataFrame:
     elif name == "bayesian":
         for key, value in model.predictive_variance(inputs).items():
             predictions[key] = value
-    return predictions
+    return prediction_intervals(name, predictions)
 
 
 @dataclass
@@ -65,7 +66,7 @@ def load_bundle(directory) -> ForecastBundle:
     """Load only trusted project artifacts: joblib can execute code when loading."""
     directory = Path(directory)
     config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
-    if config["schema_version"] != 1 or config["phase"] != 1:
+    if config["schema_version"] != 1 or config["phase"] not in (1, 2):
         raise ValueError("Unsupported artifact configuration.")
     preprocessor = joblib.load(directory / config["preprocessor_reference"])
     models = {

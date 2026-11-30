@@ -334,3 +334,114 @@ regenerated artifacts. The only environment coverage limitation is that verifica
 ran on Windows x64; LF/CRLF behavior was tested explicitly, but other operating
 systems were not run. The following documentation-only commit records this outcome
 without changing the verified code, models or results.
+
+## 12. Phase 2 planning — begin from the approved foundation
+
+**Date:** 2026-11-30. **Task:** Implement Phase 2 only, preserving the approved
+models and leaving all four dashboard screens for joint design and approval.
+
+**Prompt (user excerpts):** “Phase 1 has been approved. Make sure you are working
+from the latest approved Phase 1 code, including all fixes” and “Never use Test
+data to select models, tune hyperparameters, or change previously frozen settings.”
+
+**Decision and evidence:** Read the Implementation Plan's Phase 2 and original
+lecturer PDF requirements, especially pp. 14–23. The GitHub connector confirmed
+PR #1 was merged, with approved head `1539e1e` and merge `e80fdc2`. Fetching origin
+confirmed the latest approved source; its tree matched the local Phase 1 fixes.
+Created `codex/phase-2-statistical-evaluation` from `origin/main` at that merge.
+The current work does not merge, push or change the approved model artifacts.
+
+Use the existing installed NumPy/Pandas/SciPy/sklearn stack and plain functions.
+Keep interval construction, statistical calculations, validation experiments,
+Test diagnostics and orchestration separate. Reuse the saved full-Ridge candidates
+and Lasso coefficient path. Fit only the additional calendar-only Ridge diagnostic,
+on Training, and select its penalty independently using Validation MAE.
+
+**References:** `assess.py`, `uncertainty.py`, `evaluation.py`, `experiments.py`,
+`diagnostics.py`, README and `docs/phase2.md`. No dependency was added.
+
+## 13. Phase 2 implementation — uncertainty, experiments and error evidence
+
+**Prompt (user excerpt):** “Complete the statistical evaluations, required
+experiments, prediction intervals, model comparisons, and error analyses.”
+
+**Response excerpt:** “The evaluation code now separates forecast calculations
+from outcome scoring. The required interval and metric calculations pass their
+focused tests.”
+
+**Decisions:** Use exact SciPy central quantiles for Poisson and Gaussian intervals,
+retaining the raw Gaussian mean and negative endpoints. Compute stable Poisson
+loss with natural-log `logpmf`; coverage includes equality and uses each group's
+own count. Empty groups have zero samples and unavailable statistics. Count bins
+use training linear quantiles, collapsed duplicate cuts and a final overflow bin.
+Exact error ties use ascending timestamp. Saved Phase 2 configuration references
+the unchanged Phase 1 models/preprocessor and named Lasso coefficients relatively.
+
+The new integration tests share the existing Training fixture, then exercise
+schemas, complete common hours, saved statistics, model loading, single-hour
+agreement and input provenance. Fit spies prohibit refitting main models or
+preprocessing. Test-count/weather mutations must leave Validation results,
+experiments, settings/default and earlier forecasts unchanged. Original Phase 1
+checks remain in the suite. Removed one unused interval-level constant during
+cleanup; no statistical behavior changed.
+
+**Executed evidence:** Initial complete suite: **190 passed in 7.41 seconds**.
+Full-data assessment wrote 29,200 prediction rows, five metrics, 108 coverage
+groups, 24 hourly residuals, ten largest errors and 120 input-provenance rows.
+The three selected failure examples use actual complete histories; no weather
+event or other cause was invented. `docs/phase2.md` distinguishes observations
+from proposed later validation experiments and retains the frozen settings.
+
+An independent read-only review against the plan/PDF reported: “No actionable
+blockers found. Phase 2 code and tests cover the required statistics, experiments,
+output schemas, frozen-model replay, validation-only selection, uncertainty edge
+cases and error provenance.” It identified the final documentation/verification
+as remaining work; those checks are recorded below.
+
+## 14. Phase 2 checking — independent saved-result and reproduction checks
+
+**Prompt (coordinator excerpt):** “Final artifacts now at artifacts/phase2.
+Perform independent full-data verification ... compare all 29,200 saved forecasts
+including intervals/distribution/variance to fresh loaded bundle outputs ...
+Do not use production summarize helpers for verifying same values.”
+
+**Response excerpt:** “Independent full-data verification PASSED ... compared all
+29,200 validation/test forecasts and all 198,560 model-output cells ... 25
+single-hour replays (5 per model) also matched.”
+
+**Executed outcomes on stable CPython 3.15.2, Windows x64:**
+
+- Generated the final twelve files with `python -m bike_forecast.assess --output
+  artifacts/phase2`. Model references load successfully; every saved output cell
+  matches reloaded predictions, including unavailable fields, within the unchanged
+  `rtol=1e-10, atol=1e-8`. Independently checked SciPy quantiles/log probabilities,
+  all five metric rows, all 108 coverage/width groups, all 24 residual groups,
+  top-ten ordering/full rows, all 120 provenance rows and all five bins/TV.
+- Re-ran the full assessment into ignored `.work/phase2-reproduced`. All eleven
+  CSV files match numerically. The configuration matches after resolving relative
+  references. The only excluded values are the eight newly measured calendar-only
+  fit durations. Original main-model timings remain exactly preserved.
+- Final `python -m pytest -q -W error`: **190 passed in 6.91 seconds**, including
+  all Phase 1 regressions, lecturer numerical examples and leakage/frozen-fit checks.
+- `git diff --quiet origin/main -- artifacts/phase1` passes: no approved model,
+  preprocessing object, settings or validation artifact changed. `git diff --check`
+  reports no whitespace errors. No artifact checksum mechanism was reintroduced.
+
+**Measured results:** Bayesian remains the Validation-selected default with Test
+MAE 48.955438 / RMSE 73.415186; Ridge/Lasso have effectively the same point accuracy.
+Poisson MAE is 86.630156 / RMSE 174.703508 and mean negative log probability is
+25.714408. Bayesian 80%/95% coverage is 72.41%/83.67%; Poisson is 23.46%/34.77%.
+These undercoverage results are reported without recalibration or Test tuning.
+Full-input Ridge improves calendar-only Validation MAE by 64.939555 rentals/hour.
+Training/Validation binned TV is 0.2574576955. The eight-penalty Lasso path and its
+selected alpha 1e-5 remain unchanged.
+
+The ignored verification scripts were one-off independent checks; repository tests
+cover the same calculations on controlled fixtures without requiring a download.
+README, Phase 2 review notes and the plan's status now describe the actual checkpoint.
+The plan retained its existing UTF-16 encoding after the patch tool rejected it as
+non-UTF-8; only its status text changed. A final independent read-only documentation
+review found no material errors or missing Phase 2 requirements; it confirmed the
+saved results, three cases and qualified limitations. Other operating systems and
+the future UI have not been tested. Work stops for Phase 2 review; no Phase 3
+implementation or merge.

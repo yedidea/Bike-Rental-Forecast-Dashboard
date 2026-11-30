@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "phase": 2,
+  "frozen": true,
+  "dataset": {
+    "file": "hour.csv"
+  },
+  "periods": {
+    "training": {
+      "start_inclusive": "2011-01-01",
+      "end_exclusive": "2012-05-01"
+    },
+    "validation": {
+      "start_inclusive": "2012-05-01",
+      "end_exclusive": "2012-08-01"
+    },
+    "test": {
+      "start_inclusive": "2012-08-01",
+      "end_exclusive": "2013-01-01"
+    }
+  },
+  "observed_counts": {
+    "training": 11539,
+    "validation": 2208,
+    "test": 3632
+  },
+  "default_model": "bayesian",
+  "default_tie_priority": [
+    "seasonal_baseline",
+    "ridge",
+    "lasso",
+    "poisson",
+    "bayesian"
+  ],
+  "candidate_tie_rule": "lowest alpha on an exact MAE tie",
+  "selection_metric": "validation MAE on unrounded, zero-clipped linear point forecasts",
+  "candidate_grids": {
+    "ridge": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "lasso": [
+      100.0,
+      10.0,
+      1.0,
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "poisson": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "bayesian": [
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ]
+  },
+  "selected_settings": {
+    "seasonal_baseline": {
+      "alpha": null,
+      "validation_mae": 123.8847056235566,
+      "fit_seconds": 0.0015930999943520874
+    },
+    "ridge": {
+      "alpha": 0.0001,
+      "validation_mae": 50.22828952710966,
+      "fit_seconds": 0.004447099985554814
+    },
+    "lasso": {
+      "alpha": 1e-05,
+      "validation_mae": 50.228319037919036,
+      "fit_seconds": 0.02737880000495352
+    },
+    "poisson": {
+      "alpha": 1e-05,
+      "validation_mae": 83.96077574997958,
+      "fit_seconds": 0.10240799997700378
+    },
+    "bayesian": {
+      "alpha": 1e-08,
+      "validation_mae": 50.228288913425274,
+      "fit_seconds": 0.0029445999825838953,
+      "noise_variance": 2359.9610447020673
+    }
+  },
+  "preprocessor_reference": "../phase1/models/preprocessor.joblib",
+  "model_references": {
+    "seasonal_baseline": "../phase1/models/seasonal_baseline.joblib",
+    "ridge": "../phase1/models/ridge.joblib",
+    "lasso": "../phase1/models/lasso.joblib",
+    "poisson": "../phase1/models/poisson.joblib",
+    "bayesian": "../phase1/models/bayesian.joblib"
+  },
+  "preprocessing": {
+    "feature_names": [
+      "cnt_lag_1h",
+      "cnt_lag_24h",
+      "cnt_lag_168h",
+      "cnt_mean_24h",
+      "temp_lag_1h",
+      "hum_lag_1h",
+      "windspeed_lag_1h",
+      "hour_0",
+      "hour_1",
+      "hour_2",
+      "hour_3",
+      "hour_4",
+      "hour_5",
+      "hour_6",
+      "hour_7",
+      "hour_8",
+      "hour_9",
+      "hour_10",
+      "hour_11",
+      "hour_12",
+      "hour_13",
+      "hour_14",
+      "hour_15",
+      "hour_16",
+      "hour_17",
+      "hour_18",
+      "hour_19",
+      "hour_20",
+      "hour_21",
+      "hour_22",
+      "hour_23",
+      "weekday_0",
+      "weekday_1",
+      "weekday_2",
+      "weekday_3",
+      "weekday_4",
+      "weekday_5",
+      "weekday_6",
+      "month_1",
+      "month_2",
+      "month_3",
+      "month_4",
+      "month_5",
+      "month_6",
+      "month_7",
+      "month_8",
+      "month_9",
+      "month_10",
+      "month_11",
+      "month_12",
+      "holiday",
+      "workingday",
+      "cnt_lag_1h_missing",
+      "cnt_lag_24h_missing",
+      "cnt_lag_168h_missing",
+      "cnt_mean_24h_missing",
+      "temp_lag_1h_missing",
+      "hum_lag_1h_missing",
+      "windspeed_lag_1h_missing"
+    ],
+    "medians": {
+      "cnt_lag_1h": 117.0,
+      "cnt_lag_24h": 117.0,
+      "cnt_lag_168h": 116.0,
+      "cnt_mean_24h": 171.04166666666666,
+      "temp_lag_1h": 0.44,
+      "hum_lag_1h": 0.62,
+      "windspeed_lag_1h": 0.194
+    },
+    "scaler_mean": [
+      155.1225409480891,
+      154.9770344050611,
+      153.34223069590087,
+      165.57892076147556,
+      0.4622081636190311,
+      0.6244839240835428,
+      0.19697332524482192
+    ],
+    "scaler_scale": [
+      146.26172180976187,
+      145.83689558505026,
+      143.98798936289094,
+      52.11471498266421,
+      0.18935418634273063,
+      0.20062468560526325,
+      0.12543550625773187
+    ],
+    "categories": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    ],
+    "categorical_columns": [
+      "hour",
+      "weekday",
+      "month"
+    ],
+    "scaled_columns": [
+      "cnt_lag_1h",
+      "cnt_lag_24h",
+      "cnt_lag_168h",
+      "cnt_mean_24h",
+      "temp_lag_1h",
+      "hum_lag_1h",
+      "windspeed_lag_1h"
+    ],
+    "unknown_categories": "all-zero one-hot block",
+    "constant_columns": "StandardScaler scale=1",
+    "all_missing_training_predictor": "error: no training median exists",
+    "missing_flags": "seven binary flags determined before imputation"
+  },
+  "feature_rules": {
+    "weekday": "Sunday=0",
+    "history": "exact timestamp lookup; no target-hour count or weather",
+    "mean_window": "t-24 through t-1, all 24 observations required",
+    "weather_units": "original normalized UCI units",
+    "excluded_predictors": [
+      "instant",
+      "cnt",
+      "casual",
+      "registered",
+      "target-hour weather"
+    ]
+  },
+  "bayesian_noise_estimation": "training OLS RSS/(n-rank), floor 1e-8; intercept in design",
+  "bayesian_prior": "zero mean Gaussian, precision alpha on every coefficient including intercept",
+  "solver_settings": {
+    "ridge": {
+      "solver": "cholesky"
+    },
+    "lasso": {
+      "max_iter": 50000,
+      "tol": 1e-05,
+      "selection": "cyclic",
+      "warm_start": true
+    },
+    "poisson": {
+      "max_iter": 5000,
+      "tol": 1e-08
+    }
+  },
+  "coefficient_nonzero_tolerance": 1e-08,
+  "prediction_tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-08
+  },
+  "timing": {
+    "definition": "perf_counter around each estimator.fit, one numerical thread; excludes preprocessing, selection and copying; Lasso uses the preceding training-only fit as its warm start and excludes that predecessor's fit time",
+    "shared_preprocessing_seconds": 0.0366607999894768,
+    "bayesian_noise_estimation_seconds": 0.013266900001326576
+  },
+  "environment": {
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "source_phase1_config": "../phase1/config.json",
+  "lasso_coefficients_reference": "../phase1/lasso_coefficients.csv",
+  "evaluation": {
+    "main_models_refitted": false,
+    "intervals": {
+      "levels": [
+        0.8,
+        0.95
+      ],
+      "rule": "central scipy distribution quantiles",
+      "bayesian_mean": "raw, unclipped",
+      "gaussian_negative_endpoints": "retained",
+      "coverage": "inclusive saved endpoints",
+      "unavailable": "empty CSV fields"
+    },
+    "probability_score": "Poisson mean negative log probability, natural logarithms; fitted mean fixed",
+    "errors": {
+      "signed_residual": "actual_count minus point_forecast",
+      "largest": "absolute_error descending, timestamp ascending; frozen default model",
+      "empty_groups": "n=0; unavailable statistics are empty CSV fields"
+    },
+    "history_experiment": {
+      "full": "reuse approved Phase 1 Ridge candidates",
+      "calendar_only": "same saved calendar encoder and binary calendar inputs; fit Training only",
+      "selection": "Validation MAE independently per input set; exact ties choose smaller alpha",
+      "difference": "calendar_only MAE minus full MAE"
+    },
+    "lasso_experiment": "reuse approved candidate scores and all named coefficients; exclude intercept from sparsity",
+    "distribution": {
+      "quantiles": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "quantile_method": "linear",
+      "candidate_cutpoints": [
+        23.0,
+        81.0,
+        154.0,
+        263.0
+      ],
+      "cutpoints": [
+        23.0,
+        81.0,
+        154.0,
+        263.0
+      ],
+      "bin_rule": "First bin [0, upper]; subsequent bins (lower, upper]; final upper is unbounded. Duplicate cuts are collapsed; a zero cut retains [0, 0].",
+      "boundaries": [
+        {
+          "lower": 0.0,
+          "upper": 23.0
+        },
+        {
+          "lower": 23.0,
+          "upper": 81.0
+        },
+        {
+          "lower": 81.0,
+          "upper": 154.0
+        },
+        {
+          "lower": 154.0,
+          "upper": 263.0
+        },
+        {
+          "lower": 263.0,
+          "upper": null
+        }
+      ],
+      "n_training": 11539,
+      "n_validation": 2208,
+      "total_variation": 0.2574576954524731
+    },
+    "training_time": "unchanged Phase 1 per-estimator fit time; see timing.definition"
+  }
+}
