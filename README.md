@@ -1,16 +1,17 @@
 # Bike Rental Forecast Dashboard
 
-Phases 1 and 2 implement the forecasting foundation and statistical evaluation for
-the Foundations of Data Science Option B assignment. Five methods learn from
-historical Capital Bikeshare counts; their settings and the default method are
-selected on validation data and frozen. Phase 2 replays those models on the final
-test period and saves uncertainty audits, required experiments and error analyses.
-Development stops here for review; the dashboard has not been implemented.
+This local browser dashboard forecasts historical Capital Bikeshare rentals,
+compares five frozen methods, and explains their uncertainty and errors for the
+Foundations of Data Science Option B assignment. Training and validation select
+the saved settings/default; the final-test results remain fixed. The four screens
+cover source data, forecast-then-reveal, model comparison and model behaviour.
+Final delivery checks and any pending items are recorded in the Phase 3 checklist.
 
 The [lecturer's specification](FoDS_Final_Project_B_Classical.pdf) is authoritative;
 the [implementation plan](IMPLEMENTATION%20PLAN.md) defines the review checkpoints.
 See [Phase 1 decisions, results and requirements](docs/phase1.md),
 [Phase 2 findings, decisions and verification](docs/phase2.md),
+[Phase 3 application and submission checklist](docs/phase3.md),
 [column definitions](docs/data_dictionary.md) and the [AI development log](ai_log.md).
 
 ## Install and run
@@ -18,7 +19,8 @@ See [Phase 1 decisions, results and requirements](docs/phase1.md),
 The supported runtime is stable **CPython 3.15.2** on Windows x64. Exact direct
 dependencies are in `pyproject.toml`; all
 application/test dependencies and hashes are locked in `requirements.txt`. The build
-backend is pinned separately in `pyproject.toml`. No UI dependencies are installed.
+backend is pinned separately in `pyproject.toml`. The interface uses
+**Streamlit 1.67.0** and **Plotly 7.2.0**, included in the locked dependencies.
 
 From the repository root, with [uv](https://docs.astral.sh/uv/) 0.13.10 or newer, run these
 PowerShell commands (activation is unnecessary):
@@ -30,7 +32,14 @@ uv pip install --python .venv/Scripts/python.exe --require-hashes -r requirement
 uv pip install --python .venv/Scripts/python.exe --no-deps -e .
 .venv/Scripts/python.exe -m bike_forecast.download
 .venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m streamlit run app.py
 ```
+
+Open the local browser URL printed by Streamlit (normally
+[localhost:8501](http://localhost:8501)). The app loads `artifacts/phase2/` and its
+references to `artifacts/phase1/`; it never retrains during dashboard interactions.
+The supplied artifacts are sufficient after obtaining `hour.csv`. See the
+[Streamlit documentation](https://docs.streamlit.io/) for framework usage.
 
 If an older uv catalog offers only Python release candidates, update uv first
 with `uv self update`. Python 3.15.2 is a
@@ -70,8 +79,10 @@ set `$env:TEMP` and `$env:TMP` to an ordinary writable directory before the edit
 installation. This avoids a setuptools path-substitution error encountered in the
 Codex sandbox; normal installations do not require this workaround.
 
-There is no application startup command yet. Phase 3 UI planning and development
-require explicit review and approval.
+The Atlas interface follows the approved [design reference](docs/UI%20desine.html),
+using native controls and interactive plots backed by the complete saved results.
+Forecasting reads completed earlier hours; **Reveal recorded count** is a separate
+action. Changing the selected hour or model clears the previous forecast/outcome.
 
 ## Dataset and attribution
 
@@ -96,6 +107,7 @@ by the archive's attribution file.
 ## Project structure
 
 ```text
+app.py              Local Streamlit entry point and horizontal navigation
 src/bike_forecast/
   download.py       Verified source acquisition
   data.py           Timestamp audit, exclusions and chronological splits
@@ -109,8 +121,17 @@ src/bike_forecast/
   experiments.py    Ridge history comparison, Lasso sparsity and count distributions
   diagnostics.py    Full-test summaries, grouped coverage and error provenance
   assess.py         Frozen replay and Phase 2 result generation
+  ui/
+    common.py       Cached artifact loading and shared visual components
+    overview.py     Source audit, date exploration and distributions
+    forecast.py     Forecast, input provenance and separate outcome reveal
+    compare.py      Fixed scores, filtered forecasts and CSV downloads
+    behaviour.py    Five required statistical inspection panels
+    atlas.css       Local Atlas theme and responsive styling
 tests/              Numerical, data, leakage and persistence checks
 docs/               Decisions, requirement traceability and field definitions
+scripts/build_report.py  Rebuild the technical report from saved evidence
+report.pdf          Technical report with the four required parts
 artifacts/phase1/    Five fitted models, preprocessing and validation evidence
 artifacts/phase2/    Statistical evaluation and required diagnostic results
 data/raw/           Unmodified downloaded sources (not versioned)
@@ -196,3 +217,47 @@ environment. Loading checks the configuration schema and saved feature ordering.
 Models and results load with either LF or CRLF text line endings; generated artifacts
 have no checksum manifest or checksum gate. Source-download verification and locked
 package hashes apply only to acquired inputs/dependencies, not generated artifacts.
+
+## Submission materials and verification
+
+| Deliverable | Location/status |
+|---|---|
+| Application and tests | `app.py`, `src/`, `tests/`; startup command above |
+| Models, preprocessing and results | `artifacts/phase1/` and `artifacts/phase2/`; keep both directories together |
+| Technical report | [report.pdf](report.pdf); all 15 pages rendered/inspected, with byte-identical regeneration verified |
+| Genuine AI development records | [ai_log.md](ai_log.md) |
+| Approximately three-minute demo | [Verified recording](docs/demo.webm), **2:57.667**, silent; [recording script and checks](docs/demo.md) |
+| Full requirement checklist | [docs/phase3.md](docs/phase3.md), covering every lecturer PDF page |
+
+Verification passed in the working environment (**212 tests in 8.29 seconds**) and
+an isolated checkout of `e52b03b` (**212 tests in 11.49 seconds**, warnings treated
+as errors). After updating that checkout to the final UI code `3f54f11`, all
+**212 tests passed again in 8.68 seconds**. The fresh environment's
+**46 packages are compatible**, and all
+**18,160 Test forecasts** agree with saved outputs, including available intervals
+and variances. Real-browser checks covered the four screens/five inspection tabs,
+Forecast/Reveal/reset, a five-row full-metrics download and a 24-row filtered
+Poisson forecast download. A 390-pixel viewport had no page overflow. The report's
+15 pages were rendered and inspected; regeneration reproduced its bytes.
+The final demonstration plays to completion without video errors; its real
+24-row Bayesian CSV download matches the saved results. Completed checks are
+recorded in the [Phase 3 checklist](docs/phase3.md).
+
+Phase 3 remains on local branch `codex/phase-3-atlas-dashboard` for user review.
+No push or merge has been performed for this phase. The existing repository URL
+is provided for reference; assessor access is not asserted.
+
+The dashboard does not require ReportLab. To reproduce the report separately,
+install the optional pinned **ReportLab 4.4.9** dependency and write a new file:
+
+```powershell
+uv pip install --python .venv/Scripts/python.exe "reportlab==4.4.9"
+.venv/Scripts/python.exe scripts/build_report.py --output .work/report-reproduced.pdf
+```
+
+The report builder reads saved results and verifies a worked replay with the
+project models; it does not fit models or rewrite their artifacts. Its optional
+`--verification` argument can update the executed-check record for a later build;
+its default now records the completed Phase 3 verification above. The optional
+`--model-python` argument can point to the project interpreter when ReportLab runs
+in a separate environment.

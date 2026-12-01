@@ -1,0 +1,38 @@
+:root {--rust:#a63d25;--purple:#352f59;--muted:#61535d;--border:#e5d8cd;--card:#fffdfa;}
+html,body,[data-testid="stApp"] {font-family:Inter,"Segoe UI",sans-serif;color:#322c37;background:#f7f1e9;}
+[data-testid="stHeader"] {display:none;}
+.stMainBlockContainer {max-width:1515px;padding:0 46px 65px;}
+.st-key-atlas_header {position:sticky;top:0;z-index:50;background:#f4ede3;border-bottom:1px solid var(--border);padding:16px 12px;margin-bottom:0;}
+.brand {display:flex;gap:12px;align-items:center;}
+.brand-mark {display:grid;place-items:center;border-radius:50%;background:var(--rust);color:white;font-size:23px;width:39px;height:39px;flex-shrink:0;}
+.brand strong {font-family:Georgia,serif;font-size:24px;letter-spacing:-.8px;line-height:1.2;}
+.brand strong span {color:var(--rust);}
+.brand small {display:block;color:var(--muted);font-size:10.5px;letter-spacing:.65px;margin-top:3px;}
+.st-key-navigation [data-testid="stRadio"] {width:100%;}
+.st-key-navigation [role="radiogroup"] {display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;width:100%;}
+.st-key-navigation [role="radiogroup"] label {padding:10px 12px;border-radius:7px;margin:0;min-height:44px;}
+.st-key-navigation [data-testid="stRadioOption"]>div>div:first-child {display:none;}
+.st-key-navigation [role="radiogroup"] label:has(input:checked) {background:var(--purple);color:white;}
+.st-key-navigation [role="radiogroup"] label:hover {outline:1px solid var(--border);}
+.st-key-navigation [role="radiogroup"] label:focus-within {outline:3px solid var(--rust);outline-offset:2px;}
+.st-key-navigation p {font-size:13.5px;font-weight:600;white-space:nowrap;}
+.topbar {display:flex;justify-content:space-between;gap:16px;padding:12px 0 19px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);}
+.status {color:#286b55;font-weight:600;}
+.hero {margin:14px 0 10px;}
+.kicker {text-transform:uppercase;color:var(--rust);font-size:12px;letter-spacing:1.25px;font-weight:750;margin-bottom:10px;}
+.hero h1 {font-family:Georgia,serif;font-size:clamp(32px,3.3vw,43px);line-height:1.18;letter-spacing:-.8px;margin:0;padding:0;color:#322c37;}
+.hero p {font-size:15px;line-height:1.65;color:var(--muted);max-width:78ch;margin:12px 0 18px;}
+.kpi {border:1px solid var(--border);background:var(--card);border-radius:6px;padding:21px 23px;height:100%;min-height:145px;box-shadow:0 4px 18px rgba(60,43,40,.035);}
+.kpi.emphasis {background:#fff0e6;border-left:4px solid var(--rust);}
+.overline {font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.45;}
+.number {font-family:Georgia,serif;font-weight:700;font-size:clamp(25px,2.2vw,34px);letter-spacing:-.6px;line-height:1.2;margin-top:11px;overflow-wrap:anywhere;}
+.sub {font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:10px;}
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] > [data-testid="stHeading"]),.st-key-forecast_controls {border:1px solid var(--border)!important;border-radius:6px!important;background:var(--card);padding:24px!important;margin:8px 0 12px;box-shadow:0 4px 18px rgba(60,43,40,.035);}
+h2,h3,[data-testid="stHeading"] h3 {font-family:Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.25px;color:#322c37;}
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p {color:var(--muted)!important;opacity:1!important;font-size:13px;line-height:1.6;}
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button {border-radius:4px;min-height:42px;font-weight:650;border-color:var(--border);}
+[data-testid="stButton"] button:focus-visible,[data-testid="stDownloadButton"] button:focus-visible {outline:3px solid var(--rust);outline-offset:3px;}
+[data-testid="stTabs"] button[aria-selected="true"] {color:var(--purple);font-weight:700;}
+.footer {border-top:1px solid var(--border);margin-top:28px;padding-top:17px;font-size:11px;line-height:1.8;color:var(--muted);}
+@media(max-width:1000px){.stMainBlockContainer{padding:0 24px 50px}.st-key-atlas_header{position:relative}.st-key-navigation [role="radiogroup"]{justify-content:flex-start}.st-key-navigation [role="radiogroup"] label{padding:8px}.brand strong{font-size:21px}}
+@media(max-width:700px){.stMainBlockContainer{padding:0 16px 40px}.topbar{font-size:11px}.hero h1{font-size:32px}.kpi{padding:17px;min-height:120px}}

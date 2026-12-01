@@ -1,5 +1,6 @@
 .venv/
 .work/
+.playwright-cli/
 __pycache__/
 *.py[cod]
 .pytest_cache/

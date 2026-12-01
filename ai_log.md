@@ -445,3 +445,153 @@ review found no material errors or missing Phase 2 requirements; it confirmed th
 saved results, three cases and qualified limitations. Other operating systems and
 the future UI have not been tested. Work stops for Phase 2 review; no Phase 3
 implementation or merge.
+
+## 15. Phase 3 design — approved Atlas reference and frozen interfaces
+
+**Date:** 2026-11-30. **Prompt (user excerpts):** “I've selected Design C (Atlas)
+as the approved UI design” and “Work on a new Phase 3 branch based on the latest
+approved Phase 2 code.”
+
+**Response excerpt:** “I’m carrying Atlas’s warm palette, serif headings,
+horizontal navigation and card layout into Streamlit. The prototype’s sample-only
+controls will be replaced with the complete saved data and real model predictions.”
+
+Read the original PDF requirements, Implementation Plan and `docs/UI desine.html`.
+The GitHub connector confirmed PR #2 merged at `ed5813a`, including Phase 2 commit
+`f6b7d96`. Fetched origin and created `codex/phase-3-atlas-dashboard` from that merge.
+Preserved the supplied HTML as a reference. Native Streamlit controls, Plotly
+figures and local Atlas CSS provide real interactions without a separate HTML
+application or runtime model fitting. Pinned compatible Streamlit 1.67.0 and
+Plotly 7.2.0 and regenerated the hash-locked environment. ReportLab 4.4.9 is an
+optional report-generation dependency rather than an app requirement.
+
+**References:** `app.py`, `ui/common.py`, `ui/atlas.css`, `.streamlit/config.toml`,
+`pyproject.toml`, `requirements.txt`. Installation succeeds on Python 3.15.2;
+`uv pip check` confirms all 46 installed packages are compatible.
+
+## 16. Phase 3 implementation — four screens and controlled reveal
+
+**Prompt (user excerpt):** “Make every control fully functional using the actual
+Phase 1 and Phase 2 models, data, and saved results. No mock data or placeholder
+functionality.”
+
+**Response excerpt:** “The overview and comparison screens now use the full
+dataset and saved results, including real gaps, date filters and CSV exports.”
+
+Implemented four render modules sharing cached fitted objects, parsed result
+tables, Atlas styling and forecast-detail displays. The forecast function returns
+only model output and input provenance. The separate Reveal action reads the
+selected target count. Selection callbacks and a result/selection guard clear
+stale forecast and reveal state. Compare exports precisely the filtered saved
+Test rows; full metrics remain fixed. Behaviour exposes every coefficient,
+candidate, coverage group and error case required by the PDF.
+
+Tests exercise actual app controls through Streamlit AppTest, compare all five
+methods against saved predictions, mutate target/future observations, inspect
+missing inputs, and fail if any model/preprocessor fit is attempted. Dedicated
+checks cover inclusive date filters, gaps versus zero, empty groups, fixed
+summaries, all diagnostic selectors and unavailable intervals.
+
+**References:** `ui/overview.py`, `ui/forecast.py`, `ui/compare.py`,
+`ui/behaviour.py`, `tests/test_ui.py`, `tests/test_overview_compare.py`,
+`tests/test_ui_behaviour.py`. Initial complete Phase 3 suite: **212 passed in
+8.94 seconds** with warnings treated as errors.
+
+## 17. Phase 3 checking — real browser and report inspection
+
+**Prompt (user excerpt):** “Verify the entire application against the lecturer's
+PDF, including a real browser walkthrough and fresh-install checks.”
+
+**Response excerpt:** “The browser replay produced the saved Bayesian forecast
+of 664.378 for 2012-08-01 08:00, then revealed the actual 681 only after the separate
+button. Switching models cleared both results correctly.”
+
+Actual corrections during inspection: the first Forecast draft unpacked a period
+as a tuple; inspection of the saved configuration showed named boundary fields,
+and the implementation was corrected before its workflow tests. Browser visual
+inspection showed that current Streamlit markup no longer used an older panel
+wrapper selector. Replaced that selector with observed structure, hid decorative
+radio circles while preserving keyboard inputs, and restored Atlas card spacing.
+Computed styles also revealed Streamlit's 0.6 caption opacity; setting opacity
+to 1 preserved the approved readable color. Native widget behavior was retained.
+
+Chrome's sandboxed launch failed and sandboxed HTTP servers were unreachable.
+Approved local browser/server execution outside the sandbox allowed the actual
+walkthrough. Clicking a radio's intentionally hidden input timed out; clicking
+its visible label performed the navigation. No application workaround was added.
+One comparison dropdown was reset by a development reload while CSS changed; the
+browser check was restarted against the settled page.
+
+The four-part report was built from saved evidence with vector figures and an
+actual model-backed Bayesian calculation. All 15 draft pages were rendered and
+visually inspected; a caption/page-break overflow was corrected. Final browser,
+fresh-checkout, recording and report verification outcomes are recorded in the
+following completion entry after execution.
+
+## 18. Phase 3 verification — isolated installation and saved evidence
+
+**Prompt (user excerpt):** “Preserve the existing trained models,
+configurations, results, and time-leakage protections. The UI must never retrain
+models.”
+
+**Response excerpt:** “The fresh installation also works in Chrome: it forecasts
+664.378, keeps the outcome hidden, and reveals 681 only after the separate action.”
+
+Cloned the local Phase 3 branch at `e52b03b` into an isolated ignored directory,
+created a new Python 3.15.2 environment, installed hash-locked dependencies, and
+independently downloaded the original source. Isolated imports were checked to
+come from the clone. All **212 tests passed in 11.49 seconds** with warnings as
+errors; **46 packages** passed compatibility checks. All **18,160 Test forecasts**
+from loaded models matched saved predictions, variances and available intervals.
+The fresh app also passed an actual Chrome Forecast/Reveal check. Working-tree
+and clone artifacts were compared with approved Phase 2 commit `ed5813a`; neither
+Phase 1 nor Phase 2 outputs changed.
+
+Browser inspection covered four screens and five diagnostic tabs, both selection
+resets, unavailable intervals, exact five-row metrics and 24-row Bayesian/Poisson
+exports, and a 390-pixel viewport without horizontal overflow. The final caption
+rule needed `!important` to override Streamlit; computed opacity is now 1.
+All 15 final report pages were rendered and visually inspected; a second build
+reproduced the same PDF bytes. Added binary Git attributes for PDF and WebM so
+Windows line-ending conversion cannot damage these deliverables.
+
+**References:** `docs/phase3.md`, `README.md`, `report.pdf`,
+`scripts/build_report.py`, `.gitattributes`. The final code remains local on
+`codex/phase-3-atlas-dashboard`; no push or merge has been performed.
+
+## 19. Phase 3 final visual correction and demonstration
+
+**Prompt (user excerpt):** “Complete the remaining Phase 3 deliverables, including
+report.pdf, documentation, automated UI/integration tests, and the approximately
+3-minute demo recording where feasible.”
+
+**Response excerpt:** “Frame inspection caught one visual defect: several plot
+axis labels were clipped. I’m fixing the shared chart spacing, then checking
+desktop and mobile views and refreshing the recording so it shows the corrected
+UI.”
+
+The recording rehearsal exposed automation issues rather than prediction
+failures: filling date segments alone did not commit the date until the calendar
+selection, a visibility assertion ran before the streamed caption appeared, and
+an error count existed in both the accessible grid and its summary card. Replaced
+those actions with the actual calendar selection, awaited the visible outcome
+state and scoped summary-card assertions. A complete working-app recording was
+then inspected; its frames exposed clipped Plotly axis labels. Fixed spacing
+once in the shared chart helper with automatic margins and title separation,
+and visually checked the corrected chart. Restarted the verification server
+after its file watcher missed the change during the large isolated-install run.
+
+The complete strict suite passed **212 tests in 8.29 seconds** after that fix.
+The clean isolated checkout was updated to final UI code `3f54f11`; its strict
+suite passed **212 tests in 8.68 seconds** with imports from the clone and all
+frozen artifacts unchanged. The demonstration was re-recorded from the start
+against the corrected application. Its final playback and export evidence are
+recorded in `docs/demo.md`; earlier attempts are excluded from the deliverables.
+
+The final continuous silent capture is **177.667 seconds**, 1440 × 1000 at 15 fps.
+Chrome played it to the end without an error, and extracted frames were inspected
+at normal resolution. The captured download's 24 Bayesian rows matched every
+saved column exactly. All local deliverables are complete for user review.
+
+**References:** `ui/common.py`, `ui/atlas.css`, `tests/`, `docs/demo.md`,
+`docs/phase3.md`. No models were retrained and no Test-based setting changed.
